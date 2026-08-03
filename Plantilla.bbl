@@ -1,0 +1,144 @@
+\begin{thebibliography}{}
+
+\bibitem[Akpinar et~al., 2025]{akpinar_novel_2025}
+Akpinar, M.~H., Atila, O., Sengur, A., Salvi, M., and Acharya, U. (2025).
+\newblock A novel uncertainty-aware liquid neural network for noise-resilient
+  time series forecasting and classification.
+\newblock {\em Chaos, Solitons \& Fractals}, 193:116130.
+
+\bibitem[Bagri et~al., 2024]{bagri_vibration_2024}
+Bagri, I., Tahiry, K., Hraiba, A., Touil, A., and Mousrij, A. (2024).
+\newblock Vibration signal analysis for intelligent rotating machinery
+  diagnosis and prognosis: A comprehensive systematic literature review.
+\newblock {\em Vibration}.
+
+\bibitem[Chen et~al., 2023]{chen_advance_2023}
+Chen, C., Fu, H., Zheng, Y., Tao, F., and Liu, Y. (2023).
+\newblock The advance of digital twin for predictive maintenance: The role and
+  function of machine learning.
+\newblock {\em Journal of Manufacturing Systems}.
+
+\bibitem[Chevtchenko et~al., 2023]{chevtchenko_anomaly_2023}
+Chevtchenko, S., Rocha, {\'{E}}., Santos, M., Mota, R., Vieira, D., De~Andrade,
+  E.~C., and De~Ara{\'{u}}jo, D. R.~B. (2023).
+\newblock Anomaly detection in industrial machinery using {IoT} devices and
+  machine learning: A systematic mapping.
+\newblock {\em {IEEE} Access}, 11:128288--128305.
+
+\bibitem[De~Florio et~al., 2026]{deflorio_gearbox_2026}
+De~Florio, M., Appleby, G., Keller, J., Milani, A.~E., Zappal{\'{a}}, D., and
+  Shawn, S. (2026).
+\newblock Gearbox bearing crack growth prognostics and uncertainty
+  quantification with physics-informed machine learning.
+\newblock {\em Wind Energy Science}, 11:737--752.
+
+\bibitem[Gao et~al., 2025]{gao_pet-ae_2025}
+Gao, Z., Yu, K., Wu, J., Jiang, W., and Yang, B. (2025).
+\newblock {PET}-{AE}: Physics-informed enhanced temporal autoencoder for
+  incipient fault detection of shafting systems.
+\newblock {\em Mechanical Systems and Signal Processing}, 240:113345.
+
+\bibitem[Han et~al., 2026]{han_self-adaptive_2026}
+Han, C., Qu, S., Yang, Y., Gao, M.~Y., Dong, L., Yang, F., Ma, T., Yang, Y.,
+  and Zhai, W. (2026).
+\newblock A self-adaptive transformer-enhanced physics-informed neural network
+  for railway dynamics system.
+\newblock {\em Engineering Applications of Artificial Intelligence},
+  164:113291.
+
+\bibitem[Li et~al., 2026]{li_physics-informed_2026}
+Li, Q., Xu, H., and Chen, X. (2026).
+\newblock Physics-informed failure mechanism for hydraulic pumps:
+  state-of-the-art review, challenges and trends.
+\newblock {\em Renewable and Sustainable Energy Reviews}, 229:116610.
+
+\bibitem[Li et~al., 2021]{li_perspective_2021}
+Li, W., Huang, R., Li, J., Liao, Y., Chen, Z., He, G., Yan, R., and Gryllias,
+  K. (2021).
+\newblock A perspective survey on deep transfer learning for fault diagnosis in
+  industrial scenarios: Theories, applications and challenges.
+\newblock {\em Mechanical Systems and Signal Processing}.
+
+\bibitem[Matania et~al., 2024]{matania_systematic_2024}
+Matania, O., Dattner, I., Bortman, J., Kenett, R., and Parmet, Y. (2024).
+\newblock A systematic literature review of deep learning for vibration-based
+  fault diagnosis of critical rotating machinery: limitations and challenges.
+\newblock {\em Journal of Sound and Vibration}.
+
+\bibitem[Neupane et~al., 2025]{neupane_data-driven_2025}
+Neupane, D., Bouadjenek, M.~R., Dazeley, R., and Aryal, S. (2025).
+\newblock Data-driven machinery fault diagnosis: A comprehensive review.
+\newblock {\em Neurocomputing}, 627:129588.
+
+\bibitem[Paolini et~al., 2026]{paolini_advanced_2026}
+Paolini, D., Dini, P., Elhanashi, A., and Saponara, S. (2026).
+\newblock Advanced fault detection and diagnosis exploiting machine learning
+  and artificial intelligence for engineering applications.
+\newblock {\em Electronics}, 15(2):476.
+
+\bibitem[Pashmforoush et~al., 2024]{pashmforoush_physics-informed_2024}
+Pashmforoush, F., Ebrahimi~Araghizad, A., and Budak, E. (2024).
+\newblock Physics-informed tool wear prediction in turning process: A
+  thermo-mechanical wear-included force model integrated with machine learning.
+\newblock {\em Journal of Manufacturing Systems}, 77:266--283.
+
+\bibitem[Puntambekar et~al., 2026]{puntambekar_survey_2026}
+Puntambekar, R., Vyas, P., Thakkar, A., and Patel, D. (2026).
+\newblock A survey of machine learning and deep learning methods for
+  vibration-based bearing fault diagnosis: The need, challenges, and potential
+  future research directions.
+\newblock {\em Neurocomputing}, 659:131628.
+
+\bibitem[Raissi et~al., 2019]{raissi_physics-informed_2019}
+Raissi, M., Perdikaris, P., and Karniadakis, G. (2019).
+\newblock Physics-informed neural networks: A deep learning framework for
+  solving forward and inverse problems involving nonlinear partial differential
+  equations.
+\newblock {\em Journal of Computational Physics}, 378:686--707.
+
+\bibitem[Shang et~al., 2026]{shang_physics-informed_2026}
+Shang, Z., Wang, Z., Pan, C., Li, W., and Gao, M. (2026).
+\newblock Physics-informed auto-encoder based on digital twin for rolling
+  bearing fault diagnosis under imbalanced sample conditions.
+\newblock {\em Engineering Applications of Artificial Intelligence},
+  163:113017.
+
+\bibitem[Wang et~al., 2024]{wang_digital_2024}
+Wang, S., Tao, J., Jiang, Q., Chen, W., Qin, C., and Liu, C. (2024).
+\newblock A digital twin framework for anomaly detection in industrial robot
+  system based on multiple physics-informed hybrid convolutional autoencoder.
+\newblock {\em Journal of Manufacturing Systems}, 77:798--809.
+
+\bibitem[Wang et~al., 2026]{wang_novel_2026}
+Wang, Z., Yu, W., Wang, J., Cheng, L., and Shao, C. (2026).
+\newblock A novel model-data-driven sample generation approach for bearing
+  fault diagnosis under imbalanced data conditions.
+\newblock {\em Engineering Applications of Artificial Intelligence},
+  176:114718.
+
+\bibitem[Xu et~al., 2025]{xu_physics-informed_2025}
+Xu, C., Xu, C., Sun, Y., Chen, S., and Li, G. (2025).
+\newblock A physics-informed autoencoder method with automatic weighted loss
+  for chiller water system sensor fault detection.
+\newblock {\em Energy and Buildings}, 348:116448.
+
+\bibitem[Yang et~al., 2023]{yang_deep_2023}
+Yang, R., Xue, Y., Huang, M., Ferrero, R., and Wang, Z. (2023).
+\newblock Deep transfer learning for bearing fault diagnosis: A systematic
+  review since 2016.
+\newblock {\em {IEEE} Transactions on Instrumentation and Measurement},
+  72:1--21.
+
+\bibitem[Zhang et~al., 2023]{zhang_deep_2023}
+Zhang, F., Saeed, N., and Sadeghian, P. (2023).
+\newblock Deep learning in fault detection and diagnosis of building {HVAC}
+  systems: A systematic review with meta analysis.
+\newblock {\em Energy and {AI}}.
+
+\bibitem[Zong et~al., 2025]{zong_accuracy_2025}
+Zong, S., Bierly, A., Boker, A., and Eldardiry, H. (2025).
+\newblock Accuracy, memory efficiency and generalization: A comparative study
+  on liquid neural networks and recurrent neural networks.
+\newblock Version Number: 1.
+
+\end{thebibliography}
