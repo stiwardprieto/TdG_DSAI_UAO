@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex Plantilla"] 1788908843.35425 "Plantilla.aux" "Plantilla.bbl" "Plantilla" 1788909808.76557 0
+["bibtex Plantilla"] 1789094433.65116 "Plantilla.aux" "Plantilla.bbl" "Plantilla" 1789096039.65538 0
   "./Tesis_DS-AI.bib" 1788908707 52616 14744754c4076250c69f0813848f6b88 ""
   "C:/Users/Jacobo/AppData/Local/Programs/MiKTeX/bibtex/bst/bibtex/apalike.bst" 1291972791 24635 604dafcc79f521a11ea73e506e1fbd98 ""
-  "Plantilla.aux" 1788909808 10202 91d046e197a4e40dff707aad85068b96 "pdflatex"
+  "Plantilla.aux" 1789096039 10200 2acf0cfbb0e6ff21ba52a503eb8498ee "pdflatex"
   (generated)
   "Plantilla.bbl"
   "Plantilla.blg"
   (rewritten before read)
-["pdflatex"] 1788909807.22305 "c:/Users/Jacobo/Documents/ProyectoDeGrado/TdG_DSAI_UAO/Plantilla.tex" "Plantilla.pdf" "Plantilla" 1788909808.76592 0
+["pdflatex"] 1789096038.05377 "c:/Users/Jacobo/Documents/ProyectoDeGrado/TdG_DSAI_UAO/Plantilla.tex" "Plantilla.pdf" "Plantilla" 1789096039.65578 0
   "C:/Users/Jacobo/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1788903152 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/Jacobo/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1788903083 13353525 fa3a66d808c8ceed251ccd1e54b7a045 ""
   "C:/Users/Jacobo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -206,12 +206,12 @@
   "C:/Users/Jacobo/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Jacobo/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "Figuras/horizontal-color.png" 1788908707 29036 5475888c89ede3051072796ff67d7926 ""
-  "Plantilla.aux" 1788909808 10202 91d046e197a4e40dff707aad85068b96 "pdflatex"
-  "Plantilla.bbl" 1788908843 7006 41a41a9495e1b38b4bf766f67d78ba73 "bibtex Plantilla"
-  "Plantilla.out" 1788909808 11360 5dd7c3fea492237937f1e7aaaa18f3b8 "pdflatex"
-  "Plantilla.tex" 1788909806 61192 9166e3eda3c54d34bb5b8fb78da7765e ""
-  "Plantilla.toc" 1788909808 5022 f1689da2ccaf2e44b2a1dfd70efbb1ec "pdflatex"
-  "c:/Users/Jacobo/Documents/ProyectoDeGrado/TdG_DSAI_UAO/Plantilla.tex" 1788909806 61192 9166e3eda3c54d34bb5b8fb78da7765e ""
+  "Plantilla.aux" 1789096039 10200 2acf0cfbb0e6ff21ba52a503eb8498ee "pdflatex"
+  "Plantilla.bbl" 1789094433 7006 41a41a9495e1b38b4bf766f67d78ba73 "bibtex Plantilla"
+  "Plantilla.out" 1789096039 11360 5dd7c3fea492237937f1e7aaaa18f3b8 "pdflatex"
+  "Plantilla.tex" 1789096037 61054 5cef34b58d58206e022c39134cbd12fb ""
+  "Plantilla.toc" 1789096039 5022 f1689da2ccaf2e44b2a1dfd70efbb1ec "pdflatex"
+  "c:/Users/Jacobo/Documents/ProyectoDeGrado/TdG_DSAI_UAO/Plantilla.tex" 1789096037 61054 5cef34b58d58206e022c39134cbd12fb ""
   (generated)
   "Plantilla.aux"
   "Plantilla.log"

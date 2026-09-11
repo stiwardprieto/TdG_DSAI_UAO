@@ -148,7 +148,7 @@
 \textbf{Nombre Estudiant} & Rommel Stiward Prieto Estacio \\\hline
 \textbf{Programa Académico} & Maestría en Inteligencia Artificial y Ciencia de Datos \\\hline
 \textbf{Cédula} & C.C. 1007784376 \\\hline
-\textbf{Código Estudiantil} &  \\\hline
+\textbf{Código Estudiantil} & 22505062 \\\hline
 \textbf{Correo} & rommel.prieto@uao.edu.co \\\hline
 \end{tabularx}
 
@@ -157,7 +157,7 @@
 \textbf{Nombre Estudiante} & Jacobo Unzueta Barreto \\\hline
 \textbf{Programa Académico} & Maestría en Inteligencia Artificial y Ciencia de Datos\\\hline
 \textbf{Cédula} & C.C. 1144069789 \\\hline
-\textbf{Código Estudiantil} & \\\hline
+\textbf{Código Estudiantil} & 22505035 \\\hline
 \textbf{Correo} & jacobo.unzueta@uao.edu.co \\\hline
 \end{tabularx}
 
@@ -193,7 +193,7 @@ El objetivo central es comparar directamente estas arquitecturas predictivas y c
     \item \textbf{Fase 4:} Desarrollo de un módulo de diagnóstico adaptativo de tiempo continuo, capaz de asimilar el ruido y clasificar modos de falla probabilísticamente en condiciones cambiantes.
     \item \textbf{Fase 5:} Creación de un módulo prescriptivo alimentado por algoritmos de optimización que traduzca el diagnóstico de las redes en acciones operativas concretas (simulaciones contrafactuales) para maximizar la vida útil del activo.
 \end{itemize} \\[0.3cm]
-Como resultados tangibles de investigación, se entregará el código fuente del simulador dinámico, los distintos modelos predictivos validados y un motor de recomendación de inferencia causal operativo. El proyecto está programado para ejecutarse en un cronograma de doce meses y contempla un presupuesto de 67.538.900 COP, destinados a capital humano, hardware de inteligencia artificial, procesamiento en la nube, infraestructura y publicación de resultados. En conclusión, la investigación busca superar el límite de las redes puramente estadísticas para garantizar la confiabilidad, transparencia y autonomía operativa que demanda la Industria 4.0. \\\hline
+Como resultados tangibles de investigación, se entregará el código fuente del simulador dinámico multivariado, los distintos modelos predictivos validados y un motor de recomendación de inferencia causal operativo. El proyecto está programado para ejecutarse en un cronograma de doce meses y contempla un presupuesto de 67.538.900 COP, destinados a capital humano, hardware de inteligencia artificial, procesamiento en la nube, infraestructura y publicación de resultados. En conclusión, la investigación busca superar el límite de las redes puramente estadísticas para garantizar la confiabilidad, transparencia y autonomía operativa que demanda la Industria 4.0. \\\hline
 \end{longtable}
 \setcounter{table}{0}
 
@@ -204,9 +204,9 @@ Como resultados tangibles de investigación, se entregará el código fuente del
 		\includegraphics[scale=1.2]{Figuras/horizontal-color}\\
 		\vspace{4cm}
 		{\MakeUppercase {{ROMMEL STIWARD PRIETO ESTACIO}} \\
-		{CÓDIGO}\\
+		{22505062}\\
 		{\MakeUppercase {JACOBO UNZUETA BARRETO}} \\
-		{CÓDIGO}}\\
+		{22505035}}\\
 		\vfill
 		{UNIVERSIDAD AUTÓNOMA DE OCCIDENTE} \\
 		{\MakeUppercase {FACULTAD DE INGENIERÍA Y CIENCIAS BÁSICAS}} \\ 
@@ -230,11 +230,8 @@ Como resultados tangibles de investigación, se entregará el código fuente del
 		\vspace{2cm}
 		{Director} \\
 		{\MakeUppercase {JOSE LUIS PANIAGUA JARAMILLO}} \\
-		{Título académico} \\
+		{Doctor en Ingeniería} \\
 		%\vspace{2cm}
-        {Codirector} \\%si no tiene codirector, comente las líneas correspondientes a codirector
-		{\MakeUppercase {NOMBRE DEL DIRECTOR DEL PROYECTO}} \\
-		{Título académico} \\
 		\vfill
 		{UNIVERSIDAD AUTÓNOMA DE OCCIDENTE} \\
 		{\MakeUppercase {FACULTAD DE INGENIERÍA Y CIENCIAS BÁSICAS}} \\ 
@@ -265,7 +262,7 @@ Como resultados tangibles de investigación, se entregará el código fuente del
 \addcontentsline{toc}{section}{INTRODUCCIÓN}
 \subsection{Contexto histórico y evolución del mantenimiento predictivo}
 
-Gestionar la salud de los activos industriales, entre los que se incluyen equipos rotodinámicos, bombas, HVACs, ha sido materia de interés con una evolución reciente marcada por la necesidad de eficiencia operativa. Desde la primera revolución industrial, se han transitado estrategias reactivas que se limitan a la reparación tras la falla, seguidas de estrategias de mantenimiento preventivo. Ambas estrategias tienen desventajas, por su parte el mantenimiento correctivo reduce significativamente el tiempo de operación del activo, mientras que el mantenimiento preventivo, aunque reduce la presencia de averías mediante inspecciones programadas, introdujo ineficiencias por mantenimientos innecesarios, especialmente en forma de costos e intervenciones inadecuadas. Este panorama impulsó el surgimiento del mantenimiento basado en la condición (CbM) y el mantenimiento predictivo (PdM), estrategias más recientes que buscan aprovechar los datos de sensores incorporados al activo para intervenir en el momento adecuado.
+Gestionar la salud de los activos industriales, entre los que se incluyen equipos rotodinámicos, bombas, HVACs, ha sido materia de interés con una evolución reciente marcada por la necesidad de eficiencia operativa. Desde la primera revolución industrial se han transitado estrategias reactivas que se limitan a la reparación tras la falla, seguidas de estrategias de mantenimiento preventivo. Ambas estrategias tienen desventajas, por su parte el mantenimiento correctivo reduce significativamente el tiempo de operación del activo, mientras que el mantenimiento preventivo, aunque reduce la presencia de averías mediante inspecciones programadas, introdujo ineficiencias por mantenimientos innecesarios, especialmente en forma de costos e intervenciones inadecuadas. Este panorama impulsó el surgimiento del mantenimiento basado en la condición (CbM) y el mantenimiento predictivo (PdM), estrategias más recientes que buscan aprovechar los datos de sensores incorporados al activo para intervenir en el momento adecuado.
 
 En los últimos años, el PdM ha sido dominado por modelos de Aprendizaje Automático clásico y modelos de Aprendizaje Profundo; en esta última área las redes neuronales convolucionales (CNN) y de memoria a corto y largo plazo (LSTM) han demostrado una precisión importante en la clasificación de comportamientos anómalos y la predicción de la vida útil remanente a partir de señales físicas representativas como la vibración, sonido o temperatura.
 
@@ -283,7 +280,7 @@ La metodología empleada consiste en:
 
 \begin{itemize}
     \item Formulación de una función de pérdida que integre ecuaciones diferenciales parciales y que pueda capturar la consistencia física del sujeto.
-    \item Fusión multivariada de datos para capturar la complejidad de las anomalías que se manifiestan durante una operación real
+    \item Fusión multivariada de datos para capturar la complejidad de las anomalías que se manifiestan durante una operación real.
     \item Desarrollo de mecanismos de control que asocien la inferencia causal con acciones operativas relevantes y ejecutables.
 \end{itemize}
 
@@ -297,7 +294,7 @@ El presente documento se organiza en siete capítulos: el primero establece la p
 
 \subsection{Contextualización y Desafío Industrial}
 
-En la realidad industrial moderna, la confiabilidad en los equipos rotativos es imprescindible y fundamental para la continuidad de la producción. El mantenimiento predictivo actual enfrenta un estancamiento técnico: los modelos de Inteligencia Artificial más utilizados en la actualidad dependen de volúmenes masivos de datos anómalos etiquetados que son notablemente inusuales en la realidad operativa, y que dependen completamente de una percepción que es físicamente ciega, tanto por la naturaleza de los modelos estadísticos como por los desarrolladores que los entrenan y los usuarios que no tienen las herramientas para hacer una interpretación adecuada de los resultados. Esto genera una brecha crítica entre lo que puede observarse en la realidad operativa y un modelamiento muy restringido.
+En la realidad industrial moderna, la confiabilidad en los equipos rotativos es imprescindible y fundamental para la continuidad de la producción. El mantenimiento predictivo actual enfrenta un estancamiento técnico: los modelos de Inteligencia Artificial más utilizados en la actualidad dependen de volúmenes masivos de datos anómalos etiquetados que son notablemente inusuales en la realidad operativa, y que dependen completamente de una percepción que es físicamente ciega, tanto por la naturaleza de los modelos estadísticos como por los científicos de datos que los entrenan y los usuarios que no tienen las herramientas para hacer una interpretación adecuada de los resultados. Esto genera una brecha crítica entre lo que puede observarse en la realidad operativa y un modelamiento muy restringido.
 
 \subsection{Descripción de la Problemática Central y las Brechas Técnicas}
 
@@ -310,7 +307,7 @@ Se han identificado tres brechas fundamentales (BM) que limitan la efectividad d
     \item \textbf{BM-4 Enfoque de modelos mixtos:} incluso en los desarrollos recientes, no hay marcos que implementen ecuaciones de movimiento rotacional y la ecuación de conducción de calor en cojinetes dentro de una sola función de pérdida física.
 \end{itemize}
 
-No abordar estas brechas implica que la industria seguirá dependiendo de alertas aisladas que requiren intervención humana experta, manteniendo un riesgo residual de fallas evitables por diagnósticos físicamente incoherentes y/o desasociados de la realidad. La importancia de este estudio radica en la transición hacia la \textbf{prescripcion}: un sistema capaz de predecir anomalías físicamente coherentes, comprensivas del contexto y, simultáneamente, capaz de prescripbir acciones de mitigación que puedan extender la vida útil del activo.
+No abordar estas brechas implica que la industria seguirá dependiendo de alertas aisladas que requiren intervención humana experta, manteniendo un riesgo residual de fallas evitables por diagnósticos físicamente incoherentes y/o desasociados de la realidad. La importancia de este estudio radica en la transición hacia la \textbf{prescripción}: un sistema capaz de predecir anomalías físicamente coherentes, comprensivas del contexto y simultáneamente capaz de prescribir acciones de mitigación que puedan extender la vida útil del activo.
 
 \subsection{Pregunta de Investigación}
 \vspace{-0.5cm}
@@ -322,7 +319,7 @@ No abordar estas brechas implica que la industria seguirá dependiendo de alerta
 
 \subsection{Objetivo General}
 \vspace{-0.5cm}
-Desarrollar un marco metodológico que permita la comparación directa entre Physics-Informed Neural Networks y Liquid Neural Networks como motor del módulo predictivo de un sistema para la detección y prescripción de anomalías en 
+Desarrollar un marco metodológico que permita la comparación directa entre Physics-Informed Neural Networks y Liquid Neural Networks como motor del módulo predictivo de un sistema para la detección y prescripción de anomalías en equipos rotodinámicos.
 \subsection{Objetivos Específicos}
 \vspace{-0.5cm}
 
@@ -338,7 +335,7 @@ Desarrollar un marco metodológico que permita la comparación directa entre Phy
 \vspace{-0.5cm}
 La transición hacia el mantenimiento prescriptivo en la industria 4.0 ha generado una explosión de soluciones basadas en inteligencia artificial para el monitoreo de activos rotodinámicos. Sin embargo, la práctica científica y la implementación industrial han revelado una paradoja fundamental: los modelos con mayor capacidad de aprendizaje estadístico (como las redes neuronales convolucionales o las LSTM) no toman en cuenta el comportamiento físico de los sistemas que monitorizan, lo que limita severamente su interpretabilidad, generalización y robustez fuera de las condiciones de entrenamiento.
 
-El presente proyecto se justifica científicamente por la necesidad de superar esta paradoja, proponiendo una arquitectura híbrida que integra conocimiento físico formal con mecanismos de adaptación dinámica, y que aborda cuatro lagunas de conocimiento que la literatura actual no ha resuelto de manera conjunta. No se trata de la aplicación incremental de una técnica existente, sino de la articulación sinérgica de tres pilares: modelado físico acoplado (PINN termo-mecánica), adaptación dinámica (LNN) y prescripción con incertidumbre. Lo anterior ha demostrado su valor en campos distintos, por tanto se propone unificarlos en un solo marco para abordar las necesidades del mantenimiento predictivo moderno. 
+El presente proyecto se justifica científicamente por la necesidad de superar esta paradoja, proponiendo una arquitectura híbrida que integra conocimiento físico formal con mecanismos de adaptación dinámica, y que aborda cuatro lagunas de conocimiento que la literatura actual no ha resuelto de manera conjunta. No se trata de la aplicación incremental de una técnica existente, sino de la articulación sinérgica de tres pilares: modelado físico acoplado (PINN termo-mecánica), adaptación dinámica (LNN) y prescripción con incertidumbre. Lo anterior ha demostrado su valor en campos como la bilogía, medicina y física. Por tanto se propone unificarlos en un solo marco para abordar las necesidades del mantenimiento predictivo moderno. 
 
 Esta síntesis no solo promete un rendimiento superior frente a arquitecturas tradicionales en escenarios de datos escasos y condiciones cambiantes, también generará un conocimiento transferible sobre cómo las limitaciones de las cajas negras estadísticas pueden ser superadas mediante la incorporación explícita y relevante de la física del activo. 
 
@@ -381,7 +378,7 @@ Las Redes Neuronal Fisicamente Informadas (PINNs), formuladas por \cite{raissi_p
 Sobre este marco, la presente propuesta de investigación aborda dos brechas fundamentales:
 \begin{itemize}
     \item \textbf{Brecha BM-1 Inconsistencia física en la fusión multivariada:} Las arquitecturas generativas tradicionales no restringen el espacio latente. Esto se soluciona forzando a que las representaciones latentes cumplan simultáneamente con la cinemática de vibraciones y la termodinámica de transferencia de calor\cite{han_self-adaptive_2026}
-    \item \textbf{Brecha BM-2 Discrepancias de escala y parámetros dinámicos:} Al estimar parámetros físicos reales (ej. rigidez vs. amortiguamiento), el modelo enfrenta inestabilidad debido a disparidades de escala extremas (de 6 a 8 órdenes de magnitud). Esto requiere implementar transformaciones a parámetros adimensionales y mecanismos de ponderación adaptativa en la función de pérdida (mediante incertidumbre o competencia de gradientes) para evitar que una restricción física domine sobre las demás . A su vez, para modelar dinámicas continuas dependientes del tiempo, las Redes Neuronales Líquidas (LNN) ofrecen ventajas superiores de adaptabilidad, pero sufren de sobreconfianza predictiva; una variante consciente de la incertidumbre (UA-LNN mediante MC dropout) es necesaria para robustecer la fiabilidad ante datos ruidosos
+    \item \textbf{Brecha BM-2 Discrepancias de escala y parámetros dinámicos:} Al estimar parámetros físicos reales (ej. rigidez vs. amortiguamiento), el modelo enfrenta inestabilidad debido a disparidades de escala extremas (de 6 a 8 órdenes de magnitud). Esto requiere implementar transformaciones a parámetros adimensionales y mecanismos de ponderación adaptativa en la función de pérdida (mediante incertidumbre o competencia de gradientes) para evitar que una restricción física domine sobre las demás . A su vez, para modelar dinámicas continuas dependientes del tiempo, las Redes Neuronales Líquidas (LNN) ofrecen ventajas superiores de adaptabilidad, cuya fiabilidad ante datos ruidosos puede mejorar utilizando una variante consciente de la incertidumbre, por ejemplo UA-LNN mediante MC dropout.
     \item \textbf{Brecha BM-3:} La literatura actual evidencia un profundo desacoplamiento entre el diagnóstico (predicción) y el control operativo (acción). Esto constituye la ausencia de un marco en lazo cerrado que una la inferencia de fallas con la toma de decisiones.
 \end{itemize}La convergencia de estas brechas fundamenta de manera concluyente la investigación: los enfoques estadísticos han tocado su límite funcional. Un marco unificado basado en PINNs, UA-LNNs y Gemelos Digitales aborda directamente BM-1, BM-2 y BM-3, constituyendo el paso decisivo hacia la autonomía, robustez y prescriptividad del mantenimiento industrial de próxima generación.
 La convergencia de estas brechas fundamenta de manera concluyente la investigación: los enfoques estadísticos han tocado su límite funcional. Un marco unificado basado en PINNs, UA-LNNs y Gemelos Digitales aborda directamente BM-1, BM-2 y BM-3, constituyendo el paso decisivo hacia la autonomía, robustez y prescriptividad del mantenimiento industrial de próxima generación.
@@ -390,11 +387,11 @@ La convergencia de estas brechas fundamenta de manera concluyente la investigaci
 \vspace{-0.5cm}
 
 \subsection{Mantenimiento Predictivo y Prescriptivo}
-El mantenimiento ha evolucionado de correctivo a preventivo y luego a basado en condición (CbM). El mantenimiento prescriptivo representa la frontera actual, donde no solo se predice "cuándo" fallará un activo (prognóstico de Vida Útil Remanente, RUL), sino que también se prescribe "qué hacer" para evitarlo o mitigarlo \cite{deflorio_gearbox_2026}. Este proyecto se sitúa en esta transición, buscando cerrar el ciclo detección-diagnóstico-prescripción mediante una arquitectura físicamente coherente.
-En escenarios industriales, los equipos operan en condiciones saludables la mayor parte del tiempo, lo que genera un desequilibrio extremo de datos (escasez de muestras anómalas)\cite{wang_novel_2026} \cite{li_perspective_2021}. Además, estos modelos estadísticos fallan al intentar generalizar ante condiciones operativas dinámicas o fallas no vistas, limitando su confiabilidad en sistemas críticos
-Para superar esto, la integración de conocimientos físicos previos actúa como un agente regularizador que restringe el espacio de soluciones admisibles, mejorando la interpretabilidad y reduciendo la dependencia de datos masivos
+El mantenimiento ha evolucionado de correctivo a preventivo y luego a basado en condición (CbM). El mantenimiento prescriptivo representa la frontera actual, donde no solo se predice ''cuándo'' fallará un activo (prognóstico de Vida Útil Remanente, RUL), sino que también se prescribe ''qué hacer'' para evitarlo o mitigarlo \cite{deflorio_gearbox_2026}. Este proyecto se sitúa en esta transición, buscando cerrar el ciclo detección-diagnóstico-prescripción mediante una arquitectura físicamente coherente.
+En escenarios industriales, los equipos operan en condiciones saludables la mayor parte del tiempo, lo que genera un desequilibrio extremo de datos (escasez de muestras anómalas)\cite{wang_novel_2026} \cite{li_perspective_2021}. Además, estos modelos estadísticos fallan al intentar generalizar ante condiciones operativas dinámicas o fallas no vistas, limitando su confiabilidad en sistemas críticos.
+Para superar esto, la integración de conocimientos físicos previos actúa como un agente regularizador que restringe el espacio de soluciones admisibles, mejorando la interpretabilidad y reduciendo la dependencia de datos masivos.
 \subsection{Redes Neuronales Físicamente Informadas}
-Formuladas como aproximadores universales de funciones, las PINNs son redes neuronales que se entrenan para resolver tareas de aprendizaje supervisado respetando las leyes de la física descritas por ecuaciones diferenciales parciales (PDEs) no lineales. Las PINNs explotan la diferenciación automática para calcular las derivadas de la red neuronal con respecto a sus coordenadas de entrada y parámetros del modelo. La función de pérdida total en una PINN se compone de dos partes: una pérdida basada en los datos (Data Reconstruction Loss) que mide el error frente a las mediciones, y una pérdida de consistencia física (Physics-Informed Loss) que penaliza las predicciones que violan las ecuaciones físicas subyacentes.  Esta estructura actúa como un mecanismo de regularización que amplifica el contenido de información de los datos, permitiendo a los algoritmos converger rápidamente y generalizar de forma correcta incluso en regímenes de datos escasos
+Formuladas como aproximadores universales de funciones, las PINNs son redes neuronales que se entrenan para resolver tareas de aprendizaje supervisado respetando las leyes de la física descritas por ecuaciones diferenciales parciales (PDEs) no lineales. Las PINNs explotan la diferenciación automática para calcular las derivadas de la red neuronal con respecto a sus coordenadas de entrada y parámetros del modelo. La función de pérdida total en una PINN se compone de dos partes: una pérdida basada en los datos (Data Reconstruction Loss) que mide el error frente a las mediciones, y una pérdida de consistencia física (Physics-Informed Loss) que penaliza las predicciones que violan las ecuaciones físicas subyacentes.  Esta estructura actúa como un mecanismo de regularización que amplifica el contenido de información de los datos, permitiendo a los algoritmos converger rápidamente y generalizar de forma correcta incluso en regímenes de datos escasos.
 \subsection{Redes Neuronales Líquidas (LNNs) y su capacidad de generalización dinámica}
 A diferencia de las Redes Neuronales Recurrentes (RNNs) tradicionales que operan en pasos de tiempo discretos, las LNNs describen la evolución continua de sus estados neuronales a través de ecuaciones diferenciales ordinarias (ODEs), inspirándose en los sistemas nerviosos biológicos \cite{zong_accuracy_2025}\cite{akpinar_novel_2025}. La innovación central de la familia LNN, como las redes de Constante de Tiempo Líquida (LTC), radica en que la constante de tiempo de las neuronas es dinámica y el propio modelo la aprende y adapta en función de la entrada y el estado actual.
 Esta propiedad continua y adaptativa confiere a las LNNs una capacidad superior para capturar la estructura causal subyacente del sistema en lugar de memorizar patrones estadísticos, otorgándoles una excepcional resistencia frente al ruido y una alta capacidad de generalización fuera de la distribución (Out-Of-Distribution, OOD). En consecuencia, proporcionan predicciones mucho más robustas ante cambios drásticos en el entorno de operación o muestreos irregulares de los sensores. Además, al integrar técnicas de Monte Carlo Dropout, variantes como las UA-LNN (Uncertainty-Aware LNN) logran cuantificar la incertidumbre de la predicción, evitando resultados excesivamente confiados ante datos ruidosos o incompletos.
@@ -402,9 +399,9 @@ Esta propiedad continua y adaptativa confiere a las LNNs una capacidad superior 
 
 \subsection{Fusión de datos multimodal en el mantenimiento prescriptivo}
 La detección de anomalías en maquinaria compleja requiere evaluar variables acopladas. Los Autoencoders Informados por la Física (PIAE) permiten embeber restricciones termodinámicas (como el balance de calor o la conservación de energía) directamente en la capa de salida del decodificador. Si ocurre una falla, el principio de conservación de energía se altera, lo que resulta en un aumento anormal de los residuos físicos, facilitando la detección de la anomalía. Un desafío crítico al integrar restricciones físicas es que los parámetros dinámicos exhiben discrepancias de escala extremas; por ejemplo, el coeficiente de amortiguamiento y la rigidez pueden diferir en varios órdenes de magnitud.
-Para evitar inestabilidad computacional y que una función de pérdida domine sobre las demás, se requieren dos estrategias: la transformación a parámetros adimensionales dividiendo los parámetros físicos por valores base del sistema, y la asignación dinámica/adaptativa de pesos en la función de pérdida. Esta ponderación dinámica puede lograrse mediante parámetros de incertidumbre aprendibles o metodologías de competencia de gradientes (entrenamiento adversarial), permitiendo que la red equilibre autónomamente la reconstrucción de datos y la consistencia física según evolucionen las condiciones operativas\cite{han_self-adaptive_2026}
+Para evitar inestabilidad computacional y que una función de pérdida domine sobre las demás, se requieren dos estrategias: la transformación a parámetros adimensionales dividiendo los parámetros físicos por valores base del sistema, y la asignación dinámica/adaptativa de pesos en la función de pérdida. Esta ponderación dinámica puede lograrse mediante parámetros de incertidumbre aprendibles o metodologías de competencia de gradientes (entrenamiento adversarial), permitiendo que la red equilibre autónomamente la reconstrucción de datos y la consistencia física según evolucionen las condiciones operativas\cite{han_self-adaptive_2026}.
 
-El proyecto se sustenta en la triada formada por
+El proyecto se sustenta en la triada formada por:
 \begin{itemize}
     \item \textbf{PINN Termomecánica}: proporciona la estructura física, garantizando que las predicciones respeten las leyes del movimiento y la termodinámica.
     \item \textbf{LNN (LTC-AE)}: permite la respuesta adaptable de los modelos a los cambios dinámicos en tiempo real que se presentan en los dispositivos rotativos.
@@ -417,7 +414,7 @@ Para responder a la pregunta de investigación se propone una metodología fuera
 
 \subsection{Fase 1. Modelado Dinámico y Simulación Multifísica}
 
-En esta fase se busca construir un simulador realista que genere datos de vibración y temperatura basados en ecuaciones Euler-Bernoulli y modelos de estimación paramétrica de orden reducido para la simulación de las variables del motor. Esta fase responde al objetivo específico OE-1.
+En esta fase se busca construir un simulador que genere datos de vibración y temperatura basados en ecuaciones Euler-Bernoulli y modelos de estimación paramétrica de orden reducido para la simulación de las variables del motor. Esta fase responde al objetivo específico OE-1.
 
 \subsubsection{Actividades}
 \begin{itemize}
@@ -430,14 +427,14 @@ En esta fase se busca construir un simulador realista que genere datos de vibrac
 \end{itemize}
 \subsubsection{Técnicas y herramientas}
 \begin{itemize}
-    \item Solucionadores numéricos de Ecuaciones Diferenciales Ordinarias y Ecuaciones Diferenciales Parciales
-    \item Librerías científicas
+    \item Solucionadores numéricos de Ecuaciones Diferenciales Ordinarias y Ecuaciones Diferenciales Parciales.
+    \item Librerías científicas.
     \item Entornos computacionales de código abierto.    
 \end{itemize}
 \subsubsection{Entregables}
 La fase 1 se da por culminada con dos hitos en forma de entregable:
 \begin{itemize}
-    \item Código fuente del simulador multifísico parametrizado con la documentación de las ecuaciones
+    \item Código fuente del simulador dinámico multivariado parametrizado con la documentación de las ecuaciones.
     \item Dataset sintético que contenga las series temporales correlacionadas de vibración, temperatura y variables exógenas operativas.
     \item Reporte de características del dataset - Análisis Exploratorio de Datos.
 \end{itemize}
@@ -538,18 +535,19 @@ Construcción de la capa inteligente que conecta el diagnóstico con acciones co
 ]{1}{52}
 
     % Títulos de Meses
-    \gantttitle{Mes 1}{4}
-    \gantttitle{Mes 2}{4}
-    \gantttitle{Mes 3}{4}
-    \gantttitle{Mes 4}{4}
-    \gantttitle{Mes 5}{4}
-    \gantttitle{Mes 6}{4}
-    \gantttitle{Mes 7}{4}
-    \gantttitle{Mes 8}{4}
-    \gantttitle{Mes 9}{4}
-    \gantttitle{Mes 10}{4}
-    \gantttitle{Mes 11}{4}
-    \gantttitle{Mes 12}{4} \\
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4}
+    \gantttitle{Mes}{4} \\
 
     % Semanas
     \gantttitlelist{1,...,13}{4} \\
@@ -599,10 +597,10 @@ A continuación, se detallan los resultados previstos categorizados por su natur
 \subsubsection{Resultados Técnicos y Tecnológicos}
 
 \begin{enumerate}
-    \item \textbf{Entorno de Simulación Multifísico Independiente (Asociado a OE-1):} 
-    Un simulador computacional programado en un entorno de código abierto, independiente de plataformas propietarias, basado en el acoplamiento analítico de las ecuaciones de Euler-Bernoulli, el modelo de Jeffcott y redes térmicas de parámetros concentrados. Este entorno será capaz de inyectar variables exógenas operativas (flujo, presiones, velocidad y torque) y modelar perfiles de degradación y modos de falla mecánicos y térmicos comunes en equipos rotodinámicos.
+    \item \textbf{Entorno de Simulación Dinámico Multivariado Independiente (Asociado a OE-1):} 
+    Un simulador programado en un entorno de código abierto, independiente de plataformas propietarias, basado en el acoplamiento analítico de las ecuaciones de Euler-Bernoulli, el modelo de Jeffcott y redes térmicas de parámetros concentrados. Este entorno será capaz de inyectar variables exógenas operativas (flujo, presiones, velocidad y torque) y modelar perfiles de degradación y modos de falla mecánicos y térmicos comunes en equipos rotodinámicos.
     \begin{itemize}
-        \item \textit{Evidencia de verificación:} Código fuente documentado en un repositorio y un dataset sintético balanceado, etiquetado y físicamente coherente (dataset idóneo) que contenga las series temporales multivariadas de vibración, temperatura y variables operacionales.
+        \item \textit{Evidencia de verificación:} Código fuente documentado en un repositorio y un dataset sintético balanceado, etiquetado y físicamente coherente que contenga las series temporales multivariadas de vibración, temperatura y variables operacionales.
     \end{itemize}
 
     \item \textbf{Modelo Predictivo con Restricciones Físicas - PINN (Asociado a OE-2):} 
