@@ -2,47 +2,47 @@ This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: Plantilla.aux
 Reallocating 'name_of_file' (item size: 1) to 12 items.
-Reallocating 'name_of_file' (item size: 1) to 8 items.
-The style file: apalike.bst
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: unsrtnat.bst
 Database file #1: Tesis_DS-AI.bib
-You've used 22 entries,
-            1935 wiz_defined-function locations,
-            590 strings with 9184 characters,
-and the built_in function-call counts, 9946 in all, are:
-= -- 910
-> -- 611
+You've used 23 entries,
+            2481 wiz_defined-function locations,
+            731 strings with 12673 characters,
+and the built_in function-call counts, 10549 in all, are:
+= -- 871
+> -- 753
 < -- 0
-+ -- 236
-- -- 218
-* -- 923
-:= -- 1810
-add.period$ -- 66
-call.type$ -- 22
-change.case$ -- 219
-chr.to.int$ -- 22
-cite$ -- 22
-duplicate$ -- 299
-empty$ -- 571
-format.name$ -- 240
-if$ -- 1839
++ -- 274
+- -- 228
+* -- 976
+:= -- 1859
+add.period$ -- 128
+call.type$ -- 23
+change.case$ -- 46
+chr.to.int$ -- 23
+cite$ -- 23
+duplicate$ -- 426
+empty$ -- 783
+format.name$ -- 251
+if$ -- 2144
 int.to.chr$ -- 1
-int.to.str$ -- 0
-missing$ -- 21
-newline$ -- 113
-num.names$ -- 66
-pop$ -- 185
+int.to.str$ -- 24
+missing$ -- 22
+newline$ -- 182
+num.names$ -- 69
+pop$ -- 118
 preamble$ -- 1
-purify$ -- 219
+purify$ -- 23
 quote$ -- 0
-skip$ -- 219
+skip$ -- 232
 stack$ -- 0
-substring$ -- 612
-swap$ -- 21
+substring$ -- 376
+swap$ -- 46
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 132
+type$ -- 161
 warning$ -- 0
-while$ -- 66
+while$ -- 68
 width$ -- 0
-write$ -- 282
+write$ -- 418

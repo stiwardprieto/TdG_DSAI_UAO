@@ -1,0 +1,56 @@
+{
+  "n_steps_10min": 8729,
+  "n_steps_steady_on": 5578,
+  "discharge_pressure_psi_on": {
+    "rmse": 70.196,
+    "mae": 51.98,
+    "mape_pct": 2.84,
+    "r2": 0.5795
+  },
+  "delta_p_psi_on": {
+    "rmse": 70.196,
+    "mae": 51.98,
+    "mape_pct": 3.38,
+    "r2": 0.5193
+  },
+  "torque_nm_on": {
+    "rmse": 448.356,
+    "mae": 369.904,
+    "mape_pct": 5.86,
+    "r2": 0.5937
+  },
+  "shaft_power_hp_on": {
+    "rmse": 244.815,
+    "mae": 196.853,
+    "mape_pct": 5.88,
+    "r2": 0.667
+  },
+  "temp_couple_de_all": {
+    "rmse": 4.607,
+    "mae": 2.535,
+    "mape_pct": 6.67,
+    "r2": 0.9649
+  },
+  "temp_couple_de_on": {
+    "rmse": 2.84,
+    "mae": 1.371,
+    "mape_pct": 2.0,
+    "r2": -0.0897
+  },
+  "temp_free_nde_all": {
+    "rmse": 4.005,
+    "mae": 2.067,
+    "mape_pct": 5.78,
+    "r2": 0.9683
+  },
+  "temp_free_nde_on": {
+    "rmse": 2.599,
+    "mae": 1.046,
+    "mape_pct": 1.73,
+    "r2": 0.2104
+  },
+  "vib_pk_um_on_summary": {
+    "real_median_um": 23.64,
+    "sim_median_um": 24.4
+  }
+}

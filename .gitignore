@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated large synthetic dataset binaries (reproducible via OE1_Sim/generate_dataset.py)
+OE1_Sim/data/micro_waveforms/*.npz
+OE1_Sim/data/train/*.csv
+OE1_Sim/data/val/*.csv
+OE1_Sim/data/test_ood/*.csv
+
+# LaTeX auxiliary files
+*.synctex.gz
+
+# Private vendor / OCENSA reference PDFs (keep local, do not version)
+Curvas/

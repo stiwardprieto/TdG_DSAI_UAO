@@ -1,0 +1,11 @@
+run_name,split,scenario,profile_type,days,rows_macro,pct_on,micro_bursts_count,final_rul_pct
+train_run01_healthy_real_profile,train,healthy,mb9_perturbed,30.0,4320,69.2,502,98.5
+train_run02_healthy_continuous,train,healthy,parametric,30.0,4320,100.0,720,97.81
+train_run03_unbalance_progression,train,unbalance_progression,mb9_perturbed,40.0,5760,68.6,658,82.65
+train_run04_misalignment_progression,train,misalignment_progression,mb9_perturbed,40.0,5760,66.0,634,82.2
+train_run05_lube_pressure_drop,train,lube_pressure_drop,parametric,40.0,5760,100.0,960,64.53
+val_run01_lube_pressure_drop,val,lube_pressure_drop,mb9_perturbed,35.0,5040,58.5,494,79.22
+val_run02_unbalance_progression,val,unbalance_progression,mb9_perturbed,35.0,5040,60.3,507,86.78
+test_run01_cavitation_cycle,test_ood,cavitation_cycle,mb9_perturbed,30.0,4320,59.4,430,81.11
+test_run02_compound_unb_lube,test_ood,compound_unb_lube,mb9_perturbed,30.0,4320,62.8,452,77.11
+test_run03_ood_extreme_stress,test_ood,ood_extreme_stress,parametric,30.0,4320,100.0,720,89.58

@@ -1,144 +1,256 @@
-\begin{thebibliography}{}
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Akpinar et~al., 2025]{akpinar_novel_2025}
-Akpinar, M.~H., Atila, O., Sengur, A., Salvi, M., and Acharya, U. (2025).
-\newblock A novel uncertainty-aware liquid neural network for noise-resilient
-  time series forecasting and classification.
-\newblock {\em Chaos, Solitons \& Fractals}, 193:116130.
+\bibitem[Neupane et~al.(2025)Neupane, Bouadjenek, Dazeley, and
+  Aryal]{neupane_data-driven_2025}
+Dhiraj Neupane, Mohamed~Reda Bouadjenek, Richard Dazeley, and Sunil Aryal.
+\newblock Data-driven machinery fault diagnosis: A comprehensive review.
+\newblock \emph{Neurocomputing}, 627:\penalty0 129588, 2025.
+\newblock ISSN 09252312.
+\newblock \doi{10.1016/j.neucom.2025.129588}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0925231225002607}.
 
-\bibitem[Bagri et~al., 2024]{bagri_vibration_2024}
-Bagri, I., Tahiry, K., Hraiba, A., Touil, A., and Mousrij, A. (2024).
-\newblock Vibration signal analysis for intelligent rotating machinery
-  diagnosis and prognosis: A comprehensive systematic literature review.
-\newblock {\em Vibration}.
-
-\bibitem[Chen et~al., 2023]{chen_advance_2023}
-Chen, C., Fu, H., Zheng, Y., Tao, F., and Liu, Y. (2023).
-\newblock The advance of digital twin for predictive maintenance: The role and
-  function of machine learning.
-\newblock {\em Journal of Manufacturing Systems}.
-
-\bibitem[Chevtchenko et~al., 2023]{chevtchenko_anomaly_2023}
-Chevtchenko, S., Rocha, {\'{E}}., Santos, M., Mota, R., Vieira, D., De~Andrade,
-  E.~C., and De~Ara{\'{u}}jo, D. R.~B. (2023).
+\bibitem[Chevtchenko et~al.(2023)Chevtchenko, Rocha, Santos, Mota, Vieira,
+  De~Andrade, and De~Ara{\'{u}}jo]{chevtchenko_anomaly_2023}
+S.~Chevtchenko, {\'{E}}.~Rocha, M.~Santos, Ricardo. Mota, D.~Vieira,
+  Ermeson~Carneiro De~Andrade, and Danilo Ricardo~Barbosa De~Ara{\'{u}}jo.
 \newblock Anomaly detection in industrial machinery using {IoT} devices and
   machine learning: A systematic mapping.
-\newblock {\em {IEEE} Access}, 11:128288--128305.
+\newblock \emph{{IEEE} Access}, 11:\penalty0 128288--128305, 2023.
+\newblock \doi{10.1109/access.2023.3333242}.
+\newblock URL
+  \url{https://consensus.app/papers/anomaly-detection-in-industrial-machinery-using-iot-chevtchenko-rocha/a9e4fa103a125fd78cee108da2903876/}.
 
-\bibitem[De~Florio et~al., 2026]{deflorio_gearbox_2026}
-De~Florio, M., Appleby, G., Keller, J., Milani, A.~E., Zappal{\'{a}}, D., and
-  Shawn, S. (2026).
-\newblock Gearbox bearing crack growth prognostics and uncertainty
-  quantification with physics-informed machine learning.
-\newblock {\em Wind Energy Science}, 11:737--752.
+\bibitem[Chen et~al.(2023)Chen, Fu, Zheng, Tao, and Liu]{chen_advance_2023}
+Chong Chen, Huibin Fu, Yu~Zheng, Fei Tao, and Ying Liu.
+\newblock The advance of digital twin for predictive maintenance: The role and
+  function of machine learning.
+\newblock \emph{Journal of Manufacturing Systems}, 2023.
+\newblock \doi{10.1016/j.jmsy.2023.10.010}.
+\newblock URL
+  \url{https://consensus.app/papers/the-advance-of-digital-twin-for-predictive-maintenance-the-chen-fu/b5182d56cf6958d881a670c313b78213/}.
 
-\bibitem[Gao et~al., 2025]{gao_pet-ae_2025}
-Gao, Z., Yu, K., Wu, J., Jiang, W., and Yang, B. (2025).
-\newblock {PET}-{AE}: Physics-informed enhanced temporal autoencoder for
-  incipient fault detection of shafting systems.
-\newblock {\em Mechanical Systems and Signal Processing}, 240:113345.
-
-\bibitem[Han et~al., 2026]{han_self-adaptive_2026}
-Han, C., Qu, S., Yang, Y., Gao, M.~Y., Dong, L., Yang, F., Ma, T., Yang, Y.,
-  and Zhai, W. (2026).
-\newblock A self-adaptive transformer-enhanced physics-informed neural network
-  for railway dynamics system.
-\newblock {\em Engineering Applications of Artificial Intelligence},
-  164:113291.
-
-\bibitem[Li et~al., 2026]{li_physics-informed_2026}
-Li, Q., Xu, H., and Chen, X. (2026).
-\newblock Physics-informed failure mechanism for hydraulic pumps:
-  state-of-the-art review, challenges and trends.
-\newblock {\em Renewable and Sustainable Energy Reviews}, 229:116610.
-
-\bibitem[Li et~al., 2021]{li_perspective_2021}
-Li, W., Huang, R., Li, J., Liao, Y., Chen, Z., He, G., Yan, R., and Gryllias,
-  K. (2021).
+\bibitem[Li et~al.(2021)Li, Huang, Li, Liao, Chen, He, Yan, and
+  Gryllias]{li_perspective_2021}
+Weihua Li, Ruyi Huang, Jipu Li, Yixiao Liao, Zhuyun Chen, Guolin He, Ruqiang
+  Yan, and K.~Gryllias.
 \newblock A perspective survey on deep transfer learning for fault diagnosis in
   industrial scenarios: Theories, applications and challenges.
-\newblock {\em Mechanical Systems and Signal Processing}.
+\newblock \emph{Mechanical Systems and Signal Processing}, 2021.
+\newblock \doi{10.1016/j.ymssp.2021.108487}.
+\newblock URL
+  \url{https://consensus.app/papers/a-perspective-survey-on-deep-transfer-learning-for-fault-li-huang/8b81f0ce235a54e485586074582e496c/}.
 
-\bibitem[Matania et~al., 2024]{matania_systematic_2024}
-Matania, O., Dattner, I., Bortman, J., Kenett, R., and Parmet, Y. (2024).
-\newblock A systematic literature review of deep learning for vibration-based
-  fault diagnosis of critical rotating machinery: limitations and challenges.
-\newblock {\em Journal of Sound and Vibration}.
-
-\bibitem[Neupane et~al., 2025]{neupane_data-driven_2025}
-Neupane, D., Bouadjenek, M.~R., Dazeley, R., and Aryal, S. (2025).
-\newblock Data-driven machinery fault diagnosis: A comprehensive review.
-\newblock {\em Neurocomputing}, 627:129588.
-
-\bibitem[Paolini et~al., 2026]{paolini_advanced_2026}
-Paolini, D., Dini, P., Elhanashi, A., and Saponara, S. (2026).
+\bibitem[Paolini et~al.(2026)Paolini, Dini, Elhanashi, and
+  Saponara]{paolini_advanced_2026}
+Davide Paolini, Pierpaolo Dini, Abdussalam Elhanashi, and Sergio Saponara.
 \newblock Advanced fault detection and diagnosis exploiting machine learning
   and artificial intelligence for engineering applications.
-\newblock {\em Electronics}, 15(2):476.
+\newblock \emph{Electronics}, 15\penalty0 (2):\penalty0 476, 2026.
+\newblock ISSN 2079-9292.
+\newblock \doi{10.3390/electronics15020476}.
+\newblock URL \url{https://www.mdpi.com/2079-9292/15/2/476}.
 
-\bibitem[Pashmforoush et~al., 2024]{pashmforoush_physics-informed_2024}
-Pashmforoush, F., Ebrahimi~Araghizad, A., and Budak, E. (2024).
+\bibitem[Shang et~al.(2026)Shang, Wang, Pan, Li, and
+  Gao]{shang_physics-informed_2026}
+Zhiwu Shang, Ziyu Wang, Cailu Pan, Wanxiang Li, and Maosheng Gao.
+\newblock Physics-informed auto-encoder based on digital twin for rolling
+  bearing fault diagnosis under imbalanced sample conditions.
+\newblock \emph{Engineering Applications of Artificial Intelligence},
+  163:\penalty0 113017, 2026.
+\newblock ISSN 09521976.
+\newblock \doi{10.1016/j.engappai.2025.113017}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0952197625030489}.
+
+\bibitem[Wang et~al.(2026)Wang, Yu, Wang, Cheng, and Shao]{wang_novel_2026}
+Zhimin Wang, Wei Yu, Jianwu Wang, Lizhang Cheng, and Chuanchuan Shao.
+\newblock A novel model-data-driven sample generation approach for bearing
+  fault diagnosis under imbalanced data conditions.
+\newblock \emph{Engineering Applications of Artificial Intelligence},
+  176:\penalty0 114718, 2026.
+\newblock ISSN 09521976.
+\newblock \doi{10.1016/j.engappai.2026.114718}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0952197626010006}.
+
+\bibitem[Pashmforoush et~al.(2024)Pashmforoush, Ebrahimi~Araghizad, and
+  Budak]{pashmforoush_physics-informed_2024}
+Farzad Pashmforoush, Arash Ebrahimi~Araghizad, and Erhan Budak.
 \newblock Physics-informed tool wear prediction in turning process: A
   thermo-mechanical wear-included force model integrated with machine learning.
-\newblock {\em Journal of Manufacturing Systems}, 77:266--283.
+\newblock \emph{Journal of Manufacturing Systems}, 77:\penalty0 266--283, 2024.
+\newblock ISSN 02786125.
+\newblock \doi{10.1016/j.jmsy.2024.09.008}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0278612524002097}.
 
-\bibitem[Puntambekar et~al., 2026]{puntambekar_survey_2026}
-Puntambekar, R., Vyas, P., Thakkar, A., and Patel, D. (2026).
+\bibitem[Li et~al.(2026)Li, Xu, and Chen]{li_physics-informed_2026}
+Qing Li, Hao Xu, and Xiang Chen.
+\newblock Physics-informed failure mechanism for hydraulic pumps:
+  state-of-the-art review, challenges and trends.
+\newblock \emph{Renewable and Sustainable Energy Reviews}, 229:\penalty0
+  116610, 2026.
+\newblock ISSN 13640321.
+\newblock \doi{10.1016/j.rser.2025.116610}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S1364032125012833}.
+
+\bibitem[Gao et~al.(2025)Gao, Yu, Wu, Jiang, and Yang]{gao_pet-ae_2025}
+Zhan Gao, Kaiwei Yu, Jun Wu, Weixiong Jiang, and Bo~Yang.
+\newblock {PET}-{AE}: Physics-informed enhanced temporal autoencoder for
+  incipient fault detection of shafting systems.
+\newblock \emph{Mechanical Systems and Signal Processing}, 240:\penalty0
+  113345, 2025.
+\newblock ISSN 08883270.
+\newblock \doi{10.1016/j.ymssp.2025.113345}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0888327025010465}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Saeed, and Sadeghian]{zhang_deep_2023}
+Fan Zhang, Nausheen Saeed, and Paria Sadeghian.
+\newblock Deep learning in fault detection and diagnosis of building {HVAC}
+  systems: A systematic review with meta analysis.
+\newblock \emph{Energy and {AI}}, 2023.
+\newblock \doi{10.1016/j.egyai.2023.100235}.
+\newblock URL
+  \url{https://consensus.app/papers/deep-learning-in-fault-detection-and-diagnosis-of-building-zhang-saeed/195bf52b3fa05cdcb6612f5a964a0709/}.
+
+\bibitem[Puntambekar et~al.(2026)Puntambekar, Vyas, Thakkar, and
+  Patel]{puntambekar_survey_2026}
+Rohan Puntambekar, Pratyaksh Vyas, Ankit Thakkar, and Dhaval Patel.
 \newblock A survey of machine learning and deep learning methods for
   vibration-based bearing fault diagnosis: The need, challenges, and potential
   future research directions.
-\newblock {\em Neurocomputing}, 659:131628.
+\newblock \emph{Neurocomputing}, 659:\penalty0 131628, 2026.
+\newblock ISSN 09252312.
+\newblock \doi{10.1016/j.neucom.2025.131628}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0925231225023008}.
 
-\bibitem[Raissi et~al., 2019]{raissi_physics-informed_2019}
-Raissi, M., Perdikaris, P., and Karniadakis, G. (2019).
+\bibitem[Matania et~al.(2024)Matania, Dattner, Bortman, Kenett, and
+  Parmet]{matania_systematic_2024}
+Omri Matania, I.~Dattner, Jacob Bortman, Ron Kenett, and Y.~Parmet.
+\newblock A systematic literature review of deep learning for vibration-based
+  fault diagnosis of critical rotating machinery: limitations and challenges.
+\newblock \emph{Journal of Sound and Vibration}, 2024.
+\newblock \doi{10.1016/j.jsv.2024.118562}.
+\newblock URL
+  \url{https://consensus.app/papers/a-systematic-literature-review-of-deep-learning-for-matania-dattner/5b36893248655b4e8f7695d084094de7/}.
+
+\bibitem[Yang et~al.(2023)Yang, Xue, Huang, Ferrero, and Wang]{yang_deep_2023}
+Rui Yang, Yihao Xue, Mengjie Huang, R.~Ferrero, and Zidong Wang.
+\newblock Deep transfer learning for bearing fault diagnosis: A systematic
+  review since 2016.
+\newblock \emph{{IEEE} Transactions on Instrumentation and Measurement},
+  72:\penalty0 1--21, 2023.
+\newblock \doi{10.1109/tim.2023.3244237}.
+\newblock URL
+  \url{https://consensus.app/papers/deep-transfer-learning-for-bearing-fault-diagnosis-a-yang-xue/6bf78c28cbde5614bb8ff76767104333/}.
+
+\bibitem[Bagri et~al.(2024)Bagri, Tahiry, Hraiba, Touil, and
+  Mousrij]{bagri_vibration_2024}
+Ikram Bagri, Karim Tahiry, A.~Hraiba, A.~Touil, and A.~Mousrij.
+\newblock Vibration signal analysis for intelligent rotating machinery
+  diagnosis and prognosis: A comprehensive systematic literature review.
+\newblock \emph{Vibration}, 2024.
+\newblock \doi{10.3390/vibration7040054}.
+\newblock URL
+  \url{https://consensus.app/papers/vibration-signal-analysis-for-intelligent-rotating-bagri-tahiry/28e959724c62595c9470146dc38282bf/}.
+
+\bibitem[Skålvik et~al.(2024)Skålvik, Bjørk, Martínez, Frøysa, and
+  Saetre]{jmse12122367}
+Astrid~Marie Skålvik, Ranveig~N. Bjørk, Enoc Martínez, Kjell-Eivind Frøysa,
+  and Camilla Saetre.
+\newblock Multivariate, automatic diagnostics based on insights into sensor
+  technology.
+\newblock \emph{Journal of Marine Science and Engineering}, 12\penalty0 (12),
+  2024.
+\newblock ISSN 2077-1312.
+\newblock \doi{10.3390/jmse12122367}.
+\newblock URL \url{https://www.mdpi.com/2077-1312/12/12/2367}.
+
+\bibitem[Wang et~al.(2024)Wang, Tao, Jiang, Chen, Qin, and
+  Liu]{wang_digital_2024}
+Shijie Wang, Jianfeng Tao, Qincheng Jiang, Wei Chen, Chengjin Qin, and
+  Chengliang Liu.
+\newblock A digital twin framework for anomaly detection in industrial robot
+  system based on multiple physics-informed hybrid convolutional autoencoder.
+\newblock \emph{Journal of Manufacturing Systems}, 77:\penalty0 798--809, 2024.
+\newblock ISSN 02786125.
+\newblock \doi{10.1016/j.jmsy.2024.10.016}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0278612524002413}.
+
+\bibitem[Xu et~al.(2025)Xu, Xu, Sun, Chen, and Li]{xu_physics-informed_2025}
+Chengliang Xu, Chen Xu, Yongjun Sun, Shiao Chen, and Guannan Li.
+\newblock A physics-informed autoencoder method with automatic weighted loss
+  for chiller water system sensor fault detection.
+\newblock \emph{Energy and Buildings}, 348:\penalty0 116448, 2025.
+\newblock ISSN 03787788.
+\newblock \doi{10.1016/j.enbuild.2025.116448}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0378778825011788}.
+
+\bibitem[Raissi et~al.(2019)Raissi, Perdikaris, and
+  Karniadakis]{raissi_physics-informed_2019}
+M.~Raissi, P.~Perdikaris, and G.E. Karniadakis.
 \newblock Physics-informed neural networks: A deep learning framework for
   solving forward and inverse problems involving nonlinear partial differential
   equations.
-\newblock {\em Journal of Computational Physics}, 378:686--707.
+\newblock \emph{Journal of Computational Physics}, 378:\penalty0 686--707,
+  2019.
+\newblock ISSN 00219991.
+\newblock \doi{10.1016/j.jcp.2018.10.045}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0021999118307125}.
 
-\bibitem[Shang et~al., 2026]{shang_physics-informed_2026}
-Shang, Z., Wang, Z., Pan, C., Li, W., and Gao, M. (2026).
-\newblock Physics-informed auto-encoder based on digital twin for rolling
-  bearing fault diagnosis under imbalanced sample conditions.
-\newblock {\em Engineering Applications of Artificial Intelligence},
-  163:113017.
+\bibitem[Han et~al.(2026)Han, Qu, Yang, Gao, Dong, Yang, Ma, Yang, and
+  Zhai]{han_self-adaptive_2026}
+Chengjia Han, Shuai Qu, Yun Yang, Maggie~Y. Gao, Liwei Dong, Fan Yang, Tao Ma,
+  Yaowen Yang, and Wanming Zhai.
+\newblock A self-adaptive transformer-enhanced physics-informed neural network
+  for railway dynamics system.
+\newblock \emph{Engineering Applications of Artificial Intelligence},
+  164:\penalty0 113291, 2026.
+\newblock ISSN 09521976.
+\newblock \doi{10.1016/j.engappai.2025.113291}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0952197625033226}.
 
-\bibitem[Wang et~al., 2024]{wang_digital_2024}
-Wang, S., Tao, J., Jiang, Q., Chen, W., Qin, C., and Liu, C. (2024).
-\newblock A digital twin framework for anomaly detection in industrial robot
-  system based on multiple physics-informed hybrid convolutional autoencoder.
-\newblock {\em Journal of Manufacturing Systems}, 77:798--809.
+\bibitem[De~Florio et~al.(2026)De~Florio, Appleby, Keller, Milani,
+  Zappal{\'{a}}, and Shawn]{deflorio_gearbox_2026}
+Mario De~Florio, Gabriel Appleby, Jonathan Keller, Ali~Eftekhari Milani,
+  Donatella Zappal{\'{a}}, and Shen Shawn.
+\newblock Gearbox bearing crack growth prognostics and uncertainty
+  quantification with physics-informed machine learning.
+\newblock \emph{Wind Energy Science}, 11:\penalty0 737--752, 2026.
+\newblock \doi{10.5194/wes-11-737-2026}.
+\newblock URL \url{https://wes.copernicus.org/articles/11/737/2026/}.
 
-\bibitem[Wang et~al., 2026]{wang_novel_2026}
-Wang, Z., Yu, W., Wang, J., Cheng, L., and Shao, C. (2026).
-\newblock A novel model-data-driven sample generation approach for bearing
-  fault diagnosis under imbalanced data conditions.
-\newblock {\em Engineering Applications of Artificial Intelligence},
-  176:114718.
-
-\bibitem[Xu et~al., 2025]{xu_physics-informed_2025}
-Xu, C., Xu, C., Sun, Y., Chen, S., and Li, G. (2025).
-\newblock A physics-informed autoencoder method with automatic weighted loss
-  for chiller water system sensor fault detection.
-\newblock {\em Energy and Buildings}, 348:116448.
-
-\bibitem[Yang et~al., 2023]{yang_deep_2023}
-Yang, R., Xue, Y., Huang, M., Ferrero, R., and Wang, Z. (2023).
-\newblock Deep transfer learning for bearing fault diagnosis: A systematic
-  review since 2016.
-\newblock {\em {IEEE} Transactions on Instrumentation and Measurement},
-  72:1--21.
-
-\bibitem[Zhang et~al., 2023]{zhang_deep_2023}
-Zhang, F., Saeed, N., and Sadeghian, P. (2023).
-\newblock Deep learning in fault detection and diagnosis of building {HVAC}
-  systems: A systematic review with meta analysis.
-\newblock {\em Energy and {AI}}.
-
-\bibitem[Zong et~al., 2025]{zong_accuracy_2025}
-Zong, S., Bierly, A., Boker, A., and Eldardiry, H. (2025).
+\bibitem[Zong et~al.(2025)Zong, Bierly, Boker, and
+  Eldardiry]{zong_accuracy_2025}
+Shilong Zong, Alex Bierly, Almuatazbellah Boker, and Hoda Eldardiry.
 \newblock Accuracy, memory efficiency and generalization: A comparative study
-  on liquid neural networks and recurrent neural networks.
+  on liquid neural networks and recurrent neural networks, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.07578}.
 \newblock Version Number: 1.
+
+\bibitem[Akpinar et~al.(2025)Akpinar, Atila, Sengur, Salvi, and
+  Acharya]{akpinar_novel_2025}
+Muhammed~Halil Akpinar, Orhan Atila, Abdulkadir Sengur, Massimo Salvi, and U.R.
+  Acharya.
+\newblock A novel uncertainty-aware liquid neural network for noise-resilient
+  time series forecasting and classification.
+\newblock \emph{Chaos, Solitons \& Fractals}, 193:\penalty0 116130, 2025.
+\newblock ISSN 09600779.
+\newblock \doi{10.1016/j.chaos.2025.116130}.
+\newblock URL
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0960077925001432}.
 
 \end{thebibliography}
