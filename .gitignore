@@ -12,6 +12,7 @@ OE2_Features_PINN/processed_data/*.csv
 OE3_Models_Colab/thesis_colab_bundle.zip
 OE3_Models_Colab/results_track_a/
 OE3_Models_Colab/results_track_b/
+OE3_Models_Colab/results_phase3_polish/*.pt
 
 # LaTeX auxiliary files
 *.synctex.gz
