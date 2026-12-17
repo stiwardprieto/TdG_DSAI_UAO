@@ -95,3 +95,19 @@ Sin embargo, la auditoría conjunta identifica **brechas técnicas críticas** q
 ### Prioridad 3 — Robustez Sim-to-Real y Validación Científica
 8. **División cronológica estricta** en calibración/validación (p. ej. Días 1–40 ID, Días 41–60 prueba fuera de muestra) y ventanas contiguas sin *wrap* circular ni promedio de bordes ON/OFF.
 9. **Incorporar `T_casing_c` (`TI_420942`)** al LPTN para elevar el $R^2$ térmico en régimen ON, añadir cuantización de 0,556 °C en RTDs y un escenario OOD de falla de sensores.
+
+---
+
+## 5. Registro de Resolución de Parches (Actualización `v2.1` — Verificada)
+
+Todos los hallazgos de **Prioridad 1** y **Prioridad 2** fueron implementados y verificados en [config.py](file:///C:/Users/ASUS/Documents/Anteproyecto/OE1_Sim/config.py), [simulator.py](file:///C:/Users/ASUS/Documents/Anteproyecto/OE1_Sim/simulator.py), [validate_sim_to_real.py](file:///C:/Users/ASUS/Documents/Anteproyecto/OE1_Sim/validate_sim_to_real.py) y [generate_dataset.py](file:///C:/Users/ASUS/Documents/Anteproyecto/OE1_Sim/generate_dataset.py):
+
+| Hallazgo | Estado en `v2.1` | Evidencia de Verificación |
+| :--- | :---: | :--- |
+| **C1** (Cinemática cavitación + SNR ráfagas) | **RESUELTO** | 12 modos de cavitación (430–1.020 Hz) resueltos vía función de transferencia Jeffcott: residuo EDO $\le 2{,}54\times 10^{-10}\text{ N}$; ruido de sonda Bently (`x_meas_m`, `y_meas_m`) en todas las ráfagas. |
+| **C3** (Anisotropía X/Y + bug ruido colineal) | **RESUELTO** | $K_y/K_x = 0{,}945 \Rightarrow Y/X = \mathbf{1{,}149}$ (vs. $1{,}154$ real en MB9); ruido independiente por canal X y Y. |
+| **H3-Elec** (Colisión 2X CAT + falta BPF 6X) | **RESUELTO** | Añadidos fondo 2X acoplado a torque (`ENGINE_2X_FORCE_PER_NM`) y armónico 6X BPF (~386 Hz) escalado fuera del BEP. |
+| **H4-Elec** (Contrato `.npz` AC/DC + metadata) | **RESUELTO** | Exportados `x_dyn_m` (AC), `x_m` (DC+AC), `x_meas_m` (ruido sonda), `fx_n/fy_n` y vector `meta` (`omega, kx, ky, cx, cy, ...`). |
+| **H1-Ctrl** (Atajo `anom_stress` en Archard) | **RESUELTO** | Eliminado `anom_stress`; desgaste 100% físico por $(T, \varepsilon_{\text{tot}}, \sigma_{a,\text{cav}}, \Omega)$ con bisagras `softplus` suaves para SQP. |
+| **H2/H3-Ctrl** (Curva sistema $H_{\text{sys}}(Q)$ + $F_{\text{rad}}$ $H/6$ + API) | **RESUELTO** | $F_{\text{rad}}$ escalado por etapa ($H/6$) acoplado a $\varepsilon_{\text{tot}}$; añadidos `solve_system_operating_point()` y API stateful `reset() / step()`. |
+| **C4 / M2 / M3** (Splits disjuntos + RTD + remuestreo) | **RESUELTO** | Ventanas MB9 cronológicamente disjuntas (`d0_36` Train, `d36_48` Val, `d48_60` Test), remuestreo por mediana, holdout Días 41–60 ($R^2 = 0{,}974\text{ DE} / 0{,}977\text{ NDE}$, $P_d$ MAPE $2{,}81\%$) y cuantización RTD de $0{,}556^\circ\text{C}$. |
