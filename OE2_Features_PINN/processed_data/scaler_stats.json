@@ -1,0 +1,148 @@
+{
+  "cat_2x_baseline_coef": [
+    1.0850777036419146,
+    0.00017282808140592286
+  ],
+  "features": {
+    "pump_on": {
+      "median": 1.0,
+      "scale": 1.0
+    },
+    "speed_rpm": {
+      "median": 3838.28,
+      "scale": 126.0625
+    },
+    "flow_gpm": {
+      "median": 2535.225,
+      "scale": 332.44500000000016
+    },
+    "suction_pressure_psi": {
+      "median": 277.26,
+      "scale": 71.285
+    },
+    "discharge_pressure_psi": {
+      "median": 1869.42,
+      "scale": 154.6450000000002
+    },
+    "delta_p_psi": {
+      "median": 1601.37,
+      "scale": 112.96749999999997
+    },
+    "torque_nm": {
+      "median": 6598.57,
+      "scale": 770.5650000000005
+    },
+    "shaft_power_hp": {
+      "median": 3572.0,
+      "scale": 483.28499999999985
+    },
+    "lube_pressure_psi": {
+      "median": 41.23,
+      "scale": 0.6500000000000057
+    },
+    "lube_oil_inlet_temp_c": {
+      "median": 36.14,
+      "scale": 4.3700000000000045
+    },
+    "ambient_temp_c": {
+      "median": 25.61,
+      "scale": 4.919999999999998
+    },
+    "temp_bearing_free_c": {
+      "median": 75.56,
+      "scale": 5.0
+    },
+    "temp_bearing_couple_c": {
+      "median": 81.67,
+      "scale": 5.0
+    },
+    "delta_t_de_oil_c": {
+      "median": 44.4,
+      "scale": 4.079999999999998
+    },
+    "delta_t_nde_oil_c": {
+      "median": 38.43,
+      "scale": 3.5799999999999983
+    },
+    "delta_t_de_nde_c": {
+      "median": 6.109999999999999,
+      "scale": 0.5700000000000074
+    },
+    "dT_de_dt_c_per_min": {
+      "median": 0.0,
+      "scale": 0.10999999999999943
+    },
+    "dT_nde_dt_c_per_min": {
+      "median": 0.0,
+      "scale": 0.10999999999999943
+    },
+    "visc_ratio_de": {
+      "median": 0.24249359047132202,
+      "scale": 0.041668369418634166
+    },
+    "off_bep_index": {
+      "median": 0.33346324818130596,
+      "scale": 0.17707263853212618
+    },
+    "hydro_eff_proxy": {
+      "median": 0.6726165649237411,
+      "scale": 0.0035766966764813057
+    },
+    "vib_rms_x_microns": {
+      "median": 9.097,
+      "scale": 7.9375
+    },
+    "vib_rms_y_microns": {
+      "median": 11.086500000000001,
+      "scale": 9.399999999999999
+    },
+    "vib_pk_x_microns": {
+      "median": 26.216,
+      "scale": 23.09250000000001
+    },
+    "vib_pk_y_microns": {
+      "median": 31.1535,
+      "scale": 27.051750000000002
+    },
+    "spec_1x_x_um": {
+      "median": 15.319192821387242,
+      "scale": 10.601566756654432
+    },
+    "spec_1x_y_um": {
+      "median": 18.739274237461444,
+      "scale": 13.564494665559957
+    },
+    "spec_2x_x_um": {
+      "median": 2.1930785997200877,
+      "scale": 0.38207897827978954
+    },
+    "spec_2x_y_um": {
+      "median": 2.139051100224616,
+      "scale": 0.36018498385112596
+    },
+    "spec_2x_residual_um": {
+      "median": 0.0,
+      "scale": 0.0729411778613942
+    },
+    "spec_6x_bpf_um": {
+      "median": 0.12838843909202274,
+      "scale": 0.0398608225306778
+    },
+    "spec_cav_band_um": {
+      "median": 0.22099273789382523,
+      "scale": 0.00800244588836474
+    },
+    "orbit_rms_2d_um": {
+      "median": 10.163921350141667,
+      "scale": 8.897760601236154
+    },
+    "orbit_ellipticity_yx": {
+      "median": 1.1917150458699928,
+      "scale": 0.2609586368139928
+    },
+    "crest_factor_x": {
+      "median": 1.5033806593988028,
+      "scale": 0.13085643981093598
+    }
+  }
+}

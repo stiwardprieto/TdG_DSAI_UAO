@@ -7,6 +7,8 @@ OE1_Sim/data/micro_waveforms/*.npz
 OE1_Sim/data/train/*.csv
 OE1_Sim/data/val/*.csv
 OE1_Sim/data/test_ood/*.csv
+OE2_Features_PINN/processed_data/*.parquet
+OE2_Features_PINN/processed_data/*.csv
 
 # LaTeX auxiliary files
 *.synctex.gz
