@@ -60,9 +60,9 @@ def derive_symbolic_residuals() -> dict:
     # 3. Residuo de Consistencia Hidráulica y Potencia al Eje
     P_ref, P_shaft, Q, Q_bep = sp.symbols("P_ref P_shaft Q Q_BEP", positive=True, real=True)
     c0, c1 = sp.symbols("c_0 c_1", positive=True, real=True)
-    rpm = sp.Symbol("N", positive=True, real=True)
+    rpm, N_0 = sp.symbols("N N_0", positive=True, real=True)
     omega_s = rpm * 2 * sp.pi / 60
-    q_eq = Q * (Omega_0 / rpm)
+    q_eq = Q * (N_0 / rpm)
     tau_model = (rpm / 60) ** 2 * (c0 + c1 * (q_eq / Q_bep))
     R_hydro = (P_shaft - (tau_model * omega_s) / 1000) / P_ref
 

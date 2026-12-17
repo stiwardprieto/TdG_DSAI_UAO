@@ -1,10 +1,13 @@
 """
-Fase 2 (OE-2): Módulo Diferenciable PyTorch de la Función de Pérdida Física Híbrida
-Implementa las leyes de conservación adimensionales derivadas simbólicamente para:
-  1. Micro-PINN (Rotodinámica 2D anisotrópica de Jeffcott vía torch.autograd.grad o derivadas exactas)
-  2. Macro-LTC-AE (Conservación térmica LPTN DE/NDE calibrada en Miraflores MB9)
-  3. Consistencia Hidráulica–Potencia al Eje (Tren CAT + Caja 4:1)
-  4. Balanceo dinámico opcional de pesos (inverse-EMA) para entrenamiento estable en Colab GPU.
+Fase 2 (OE-2): Módulo Diferenciable PyTorch de la Función de Pérdida Física Híbrida (v2.2 — Auditado PIML)
+Correcciones PIML aplicadas:
+  1. `jeffcott_residual_autograd` formulado en coordenadas ADIMENSIONALES:
+       x_hat = x / c_clear, y_hat = y / c_clear, tau = Omega_0 * t
+     Todos los coeficientes quedan en O(1) (damping ~ 0.21, stiffness ~ 1.39), eliminando
+     la explosión de gradientes de 10^8 en autograd de 2.º orden.
+  2. `lptn_thermal_residual` actualizado a residuo EXPONENCIAL EXACTO de 1 paso con
+     enmascaramiento estricto de transiciones `pump_on` 0<->1 (sin error de rigidez dt/tau).
+  3. Pesos estáticos idénticos en train y val por defecto (`dynamic_balance=False`).
 """
 
 from typing import Dict, Optional, Tuple
@@ -15,6 +18,7 @@ import torch.nn as nn
 # Constantes físicas calibradas (OE1_Sim v2.1 — Miraflores MB9)
 ROTOR_MASS = 180.0
 CLEARANCE_RADIAL_M = 90.0e-6
+GRAVITY = 9.80665
 SPEED_NOMINAL_RPM = 3820.0
 SPEED_NOMINAL_RAD_S = SPEED_NOMINAL_RPM * (2.0 * 3.141592653589793 / 60.0)
 FLOW_BEP_GPM = 3226.0
@@ -38,7 +42,7 @@ THERMAL_NDE_K_AMB = 0.0001468
 
 # Escalas de adimensionalización O(1)
 F_REF_N = ROTOR_MASS * CLEARANCE_RADIAL_M * (SPEED_NOMINAL_RAD_S ** 2)  # ~2592.4 N
-DT_REF_K_S = 0.05                                                        # 0.05 K/s
+T_SCALE_C = 5.0                                                          # 5.0 °C
 P_REF_KW = 2600.0                                                        # 2600 kW
 
 
@@ -53,19 +57,11 @@ class HybridPhysicsLoss(nn.Module):
         lambda_mech: float = 1.0,
         lambda_therm: float = 0.5,
         lambda_hydro: float = 0.25,
-        dynamic_balance: bool = False,
-        ema_decay: float = 0.95,
     ):
         super().__init__()
         self.lambda_mech = float(lambda_mech)
         self.lambda_therm = float(lambda_therm)
         self.lambda_hydro = float(lambda_hydro)
-        self.dynamic_balance = bool(dynamic_balance)
-        self.ema_decay = float(ema_decay)
-        self.register_buffer("ema_data", torch.tensor(1.0))
-        self.register_buffer("ema_mech", torch.tensor(1.0))
-        self.register_buffer("ema_therm", torch.tensor(1.0))
-        self.register_buffer("ema_hydro", torch.tensor(1.0))
 
     @staticmethod
     def jeffcott_residual_from_states(
@@ -82,19 +78,16 @@ class HybridPhysicsLoss(nn.Module):
         fx_n: torch.Tensor,
         fy_n: torch.Tensor,
     ) -> torch.Tensor:
-        """
-        Evalúa la pérdida física adimensional de Jeffcott 2D dados (x, y, vx, vy, ax, ay)
-        y parámetros variantes en el tiempo (kx, ky, cx, cy, fx_n, fy_n).
-        """
+        """Evalúa residuo adimensional de Jeffcott 2D a partir de estados físicos en SI."""
         res_x = (ROTOR_MASS * ax + cx * vx + kx * x_m - fx_n) / F_REF_N
         res_y = (ROTOR_MASS * ay + cy * vy + ky * y_m - fy_n) / F_REF_N
         return torch.mean(res_x ** 2 + res_y ** 2)
 
     @staticmethod
     def jeffcott_residual_autograd(
-        t_colloc: torch.Tensor,
-        x_pred_m: torch.Tensor,
-        y_pred_m: torch.Tensor,
+        tau_colloc: torch.Tensor,
+        x_hat_pred: torch.Tensor,
+        y_hat_pred: torch.Tensor,
         kx: torch.Tensor,
         ky: torch.Tensor,
         cx: torch.Tensor,
@@ -103,24 +96,30 @@ class HybridPhysicsLoss(nn.Module):
         fy_n: torch.Tensor,
     ) -> torch.Tensor:
         """
-        Evalúa la pérdida física de Jeffcott 2D extrayendo derivadas de 1.er y 2.º orden
-        exactas con `torch.autograd.grad` respecto al tensor de tiempo `t_colloc` (requires_grad=True).
+        Evalúa la pérdida física de Jeffcott 2D en coordenadas ADIMENSIONALES:
+            tau = Omega_0 * t,   x_hat = x / c_clear,   y_hat = y / c_clear
+            d²x_hat/dtau² + (cx / (m*Omega_0)) dx_hat/dtau + (kx / (m*Omega_0²)) x_hat - fx / F_ref = 0
+        Nota: usar `fx_dyn_n, fy_dyn_n` cuando `x_hat_pred` modela desplazamiento AC (`x_meas_m / c_clear`).
         """
-        ones = torch.ones_like(x_pred_m)
-        vx = torch.autograd.grad(x_pred_m, t_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
-        vy = torch.autograd.grad(y_pred_m, t_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
-        ax = torch.autograd.grad(vx, t_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
-        ay = torch.autograd.grad(vy, t_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
-        return HybridPhysicsLoss.jeffcott_residual_from_states(
-            x_pred_m, y_pred_m, vx, vy, ax, ay, kx, ky, cx, cy, fx_n, fy_n
-        )
+        ones = torch.ones_like(x_hat_pred)
+        dx_dtau = torch.autograd.grad(x_hat_pred, tau_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
+        dy_dtau = torch.autograd.grad(y_hat_pred, tau_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
+        d2x_dtau2 = torch.autograd.grad(dx_dtau, tau_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
+        d2y_dtau2 = torch.autograd.grad(dy_dtau, tau_colloc, grad_outputs=ones, create_graph=True, retain_graph=True)[0]
+
+        m_w0 = ROTOR_MASS * SPEED_NOMINAL_RAD_S
+        m_w0_sq = ROTOR_MASS * (SPEED_NOMINAL_RAD_S ** 2)
+
+        res_x = d2x_dtau2 + (cx / m_w0) * dx_dtau + (kx / m_w0_sq) * x_hat_pred - (fx_n / F_REF_N)
+        res_y = d2y_dtau2 + (cy / m_w0) * dy_dtau + (ky / m_w0_sq) * y_hat_pred - (fy_n / F_REF_N)
+        return torch.mean(res_x ** 2 + res_y ** 2)
 
     @staticmethod
     def lptn_thermal_residual(
         t_seq: torch.Tensor,
         pump_on: torch.Tensor,
         speed_rpm: torch.Tensor,
-        eps_tot: torch.Tensor,
+        eps_orb: torch.Tensor,
         t_oil_in: torch.Tensor,
         t_amb: torch.Tensor,
         p_lub_psi: torch.Tensor,
@@ -128,21 +127,25 @@ class HybridPhysicsLoss(nn.Module):
         bearing: str = "de",
     ) -> torch.Tensor:
         """
-        Evalúa el residuo de conservación térmica LPTN sobre secuencias macro [B, L]
-        usando diferencia centrada / trapezoidal (Crank-Nicolson) entre pasos t y t+1.
+        Residuo térmico EXPONENCIAL EXACTO de 1 paso sobre secuencias macro [B, L],
+        enmascarando estrictamente transiciones ON <-> OFF (donde cambia k_oil bruscamente).
+            T_hat_{t+1} = T_eq + (T_t - T_eq) * exp(-k_tot * dt_s)
         """
         if bearing.lower() == "de":
             a_spd, k_on, k_off, k_amb = THERMAL_DE_A_SPEED, THERMAL_DE_K_OIL_ON, THERMAL_DE_K_OIL_OFF, THERMAL_DE_K_AMB
         else:
             a_spd, k_on, k_off, k_amb = THERMAL_NDE_A_SPEED, THERMAL_NDE_K_OIL_ON, THERMAL_NDE_K_OIL_OFF, THERMAL_NDE_K_AMB
 
-        # Promedio trapezoidal entre pasos consecutivos [B, L-1]
-        t_mid = 0.5 * (t_seq[:, :-1] + t_seq[:, 1:])
-        dT_dt = (t_seq[:, 1:] - t_seq[:, :-1]) / dt_s
-
+        # Enmascarar transiciones 0<->1 para evitar artefactos en bordes de arranque/parada
+        same_regime = (pump_on[:, :-1] == pump_on[:, 1:]).float()
         on_m = pump_on[:, 1:].float()
+
+        t_prev = t_seq[:, :-1]
+        t_next = t_seq[:, 1:]
+        t_mid = 0.5 * (t_prev + t_next)
+
         rpm_r = (speed_rpm[:, 1:] / SPEED_NOMINAL_RPM).clamp(min=0.0)
-        eps_c = eps_tot[:, 1:].clamp(0.0, 0.90)
+        eps_c = eps_orb[:, 1:].clamp(0.0, 0.90)
         toil_m = t_oil_in[:, 1:]
         tamb_m = t_amb[:, 1:]
         plub_m = p_lub_psi[:, 1:].clamp(min=2.0)
@@ -151,10 +154,14 @@ class HybridPhysicsLoss(nn.Module):
         orb_fac = ((1.0 - EPS_ORBIT_NOMINAL ** 2) ** 0.5) / torch.sqrt((1.0 - eps_c ** 2).clamp(min=0.05))
         q_fric = on_m * a_spd * (rpm_r ** 2) * torch.sqrt(mu_r) * orb_fac
         k_oil = on_m * k_on * torch.sqrt(plub_m / LUBE_PRESSURE_BASE_PSI) + (1.0 - on_m) * k_off
+        k_tot = (k_oil + k_amb).clamp(min=1e-8)
 
-        rhs = q_fric - k_oil * (t_mid - toil_m) - k_amb * (t_mid - tamb_m)
-        res = (dT_dt - rhs) / DT_REF_K_S
-        return torch.mean(res ** 2)
+        t_eq = (q_fric + k_oil * toil_m + k_amb * tamb_m) / k_tot
+        t_next_phys = t_eq + (t_prev - t_eq) * torch.exp(-k_tot * dt_s)
+
+        res = same_regime * (t_next - t_next_phys) / T_SCALE_C
+        denom = torch.clamp(same_regime.sum(), min=1.0)
+        return torch.sum(res ** 2) / denom
 
     @staticmethod
     def hydraulic_power_residual(
@@ -163,9 +170,7 @@ class HybridPhysicsLoss(nn.Module):
         flow_gpm: torch.Tensor,
         shaft_power_kw: torch.Tensor,
     ) -> torch.Tensor:
-        """
-        Evalúa consistencia energética entre (Q, N) y potencia al eje P_shaft (kW) del tren CAT + 4:1.
-        """
+        """Consistencia energética entre (Q, N) y potencia al eje P_shaft (kW) del tren CAT + 4:1."""
         on_m = pump_on.float()
         speed_r = (speed_rpm / SPEED_NOMINAL_RPM).clamp(min=0.1)
         q_eq = flow_gpm / speed_r
@@ -188,23 +193,7 @@ class HybridPhysicsLoss(nn.Module):
         l_therm = loss_therm if loss_therm is not None else zero
         l_hydro = loss_hydro if loss_hydro is not None else zero
 
-        if self.dynamic_balance and self.training:
-            with torch.no_grad():
-                d = self.ema_decay
-                self.ema_data.mul_(d).add_((1.0 - d) * loss_data.detach().clamp(min=1e-8))
-                if loss_mech is not None:
-                    self.ema_mech.mul_(d).add_((1.0 - d) * l_mech.detach().clamp(min=1e-8))
-                if loss_therm is not None:
-                    self.ema_therm.mul_(d).add_((1.0 - d) * l_therm.detach().clamp(min=1e-8))
-                if loss_hydro is not None:
-                    self.ema_hydro.mul_(d).add_((1.0 - d) * l_hydro.detach().clamp(min=1e-8))
-            w_m = self.lambda_mech * (self.ema_data / self.ema_mech).clamp(0.01, 100.0)
-            w_t = self.lambda_therm * (self.ema_data / self.ema_therm).clamp(0.01, 100.0)
-            w_h = self.lambda_hydro * (self.ema_data / self.ema_hydro).clamp(0.01, 100.0)
-        else:
-            w_m, w_t, w_h = self.lambda_mech, self.lambda_therm, self.lambda_hydro
-
-        total = loss_data + w_m * l_mech + w_t * l_therm + w_h * l_hydro
+        total = loss_data + self.lambda_mech * l_mech + self.lambda_therm * l_therm + self.lambda_hydro * l_hydro
         breakdown = {
             "total": float(total.detach().item()),
             "data": float(loss_data.detach().item()),

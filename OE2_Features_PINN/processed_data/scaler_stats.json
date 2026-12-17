@@ -1,148 +1,261 @@
 {
   "cat_2x_baseline_coef": [
-    1.0850777036419146,
-    0.00017282808140592286
+    1.0696984459819197,
+    0.0001751342388015831
+  ],
+  "macro_observable_cols": [
+    "pump_on",
+    "speed_rpm",
+    "flow_gpm",
+    "suction_pressure_psi",
+    "discharge_pressure_psi",
+    "delta_p_psi",
+    "torque_nm",
+    "shaft_power_hp",
+    "lube_pressure_psi",
+    "lube_oil_inlet_temp_c",
+    "ambient_temp_c",
+    "temp_bearing_free_c",
+    "temp_bearing_couple_c",
+    "delta_t_de_oil_c",
+    "delta_t_nde_oil_c",
+    "delta_t_de_nde_c",
+    "dT_de_dt_c_per_min",
+    "dT_nde_dt_c_per_min",
+    "visc_ratio_de",
+    "off_bep_index",
+    "hydro_eff_proxy",
+    "vib_rms_x_microns",
+    "vib_rms_y_microns",
+    "vib_pk_x_microns",
+    "vib_pk_y_microns"
+  ],
+  "spectral_cols": [
+    "spec_1x_x_um",
+    "spec_1x_y_um",
+    "spec_2x_x_um",
+    "spec_2x_y_um",
+    "spec_2x_residual_um",
+    "spec_6x_bpf_um",
+    "spec_cav_band_um",
+    "orbit_rms_2d_um",
+    "orbit_ellipticity_yx",
+    "crest_factor_x"
+  ],
+  "clip_range": [
+    -10.0,
+    10.0
   ],
   "features": {
     "pump_on": {
-      "median": 1.0,
-      "scale": 1.0
+      "median": 0.0,
+      "scale": 1.0,
+      "transform": "identity",
+      "zero_when_off": false
     },
     "speed_rpm": {
-      "median": 3838.28,
-      "scale": 126.0625
+      "median": 3852.24,
+      "scale": 75.54840796012573,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "flow_gpm": {
-      "median": 2535.225,
-      "scale": 332.44500000000016
+      "median": 2587.08,
+      "scale": 280.8449999999998,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "suction_pressure_psi": {
       "median": 277.26,
-      "scale": 71.285
+      "scale": 71.285,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "discharge_pressure_psi": {
-      "median": 1869.42,
-      "scale": 154.6450000000002
+      "median": 1887.85,
+      "scale": 94.73000000000002,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "delta_p_psi": {
-      "median": 1601.37,
-      "scale": 112.96749999999997
+      "median": 1613.47,
+      "scale": 67.55999999999995,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "torque_nm": {
-      "median": 6598.57,
-      "scale": 770.5650000000005
+      "median": 6679.37,
+      "scale": 610.3150000000005,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "shaft_power_hp": {
-      "median": 3572.0,
-      "scale": 483.28499999999985
+      "median": 3617.1,
+      "scale": 364.7649999999994,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "lube_pressure_psi": {
-      "median": 41.23,
-      "scale": 0.6500000000000057
+      "median": 41.21,
+      "scale": 6.112286004494318,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "lube_oil_inlet_temp_c": {
       "median": 36.14,
-      "scale": 4.3700000000000045
+      "scale": 4.3700000000000045,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "ambient_temp_c": {
       "median": 25.61,
-      "scale": 4.919999999999998
+      "scale": 4.919999999999998,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "temp_bearing_free_c": {
       "median": 75.56,
-      "scale": 5.0
+      "scale": 18.429133163744922,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "temp_bearing_couple_c": {
       "median": 81.67,
-      "scale": 5.0
+      "scale": 20.723510492844973,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "delta_t_de_oil_c": {
       "median": 44.4,
-      "scale": 4.079999999999998
+      "scale": 17.458792231755897,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "delta_t_nde_oil_c": {
       "median": 38.43,
-      "scale": 3.5799999999999983
+      "scale": 15.155278938057863,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "delta_t_de_nde_c": {
       "median": 6.109999999999999,
-      "scale": 0.5700000000000074
+      "scale": 2.462104777008356,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "dT_de_dt_c_per_min": {
       "median": 0.0,
-      "scale": 0.10999999999999943
+      "scale": 0.27056129957201674,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "dT_nde_dt_c_per_min": {
       "median": 0.0,
-      "scale": 0.10999999999999943
+      "scale": 0.23969624630803363,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "visc_ratio_de": {
       "median": 0.24249359047132202,
-      "scale": 0.041668369418634166
+      "scale": 0.4676069854051827,
+      "transform": "linear",
+      "zero_when_off": false
     },
     "off_bep_index": {
-      "median": 0.33346324818130596,
-      "scale": 0.17707263853212618
+      "median": 0.3645259408140522,
+      "scale": 0.13384164305047558,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "hydro_eff_proxy": {
-      "median": 0.6726165649237411,
-      "scale": 0.0035766966764813057
+      "median": 0.6730519430495869,
+      "scale": 0.01,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "vib_rms_x_microns": {
-      "median": 9.097,
-      "scale": 7.9375
+      "median": 2.4040580619246796,
+      "scale": 0.780978389691017,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "vib_rms_y_microns": {
-      "median": 11.086500000000001,
-      "scale": 9.399999999999999
+      "median": 2.5906171042101143,
+      "scale": 0.6803788798411952,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "vib_pk_x_microns": {
-      "median": 26.216,
-      "scale": 23.09250000000001
+      "median": 3.3986274154595177,
+      "scale": 0.8261607512455074,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "vib_pk_y_microns": {
-      "median": 31.1535,
-      "scale": 27.051750000000002
+      "median": 3.5778082188481486,
+      "scale": 0.7326172568010678,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_1x_x_um": {
-      "median": 15.319192821387242,
-      "scale": 10.601566756654432
+      "median": 2.8713477811840304,
+      "scale": 0.6398008093268911,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_1x_y_um": {
-      "median": 18.739274237461444,
-      "scale": 13.564494665559957
+      "median": 3.066327432925281,
+      "scale": 0.5951073261957112,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_2x_x_um": {
-      "median": 2.1930785997200877,
-      "scale": 0.38207897827978954
+      "median": 1.1785101462764365,
+      "scale": 0.8193348076125127,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_2x_y_um": {
-      "median": 2.139051100224616,
-      "scale": 0.36018498385112596
+      "median": 1.1625579263161352,
+      "scale": 0.8175810586538498,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_2x_residual_um": {
       "median": 0.0,
-      "scale": 0.0729411778613942
+      "scale": 1.1449686400547663,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_6x_bpf_um": {
-      "median": 0.12838843909202274,
-      "scale": 0.0398608225306778
+      "median": 0.12633184744140394,
+      "scale": 0.05,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "spec_cav_band_um": {
-      "median": 0.22099273789382523,
-      "scale": 0.00800244588836474
+      "median": 0.20055046770908347,
+      "scale": 0.05,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "orbit_rms_2d_um": {
-      "median": 10.163921350141667,
-      "scale": 8.897760601236154
+      "median": 2.504908538903863,
+      "scale": 0.7331237970991817,
+      "transform": "log1p",
+      "zero_when_off": true
     },
     "orbit_ellipticity_yx": {
-      "median": 1.1917150458699928,
-      "scale": 0.2609586368139928
+      "median": 1.2025161178156452,
+      "scale": 0.1512464930548317,
+      "transform": "linear",
+      "zero_when_off": true
     },
     "crest_factor_x": {
-      "median": 1.5033806593988028,
-      "scale": 0.13085643981093598
+      "median": 1.5266907523733917,
+      "scale": 0.19055825413641175,
+      "transform": "linear",
+      "zero_when_off": true
     }
   }
 }

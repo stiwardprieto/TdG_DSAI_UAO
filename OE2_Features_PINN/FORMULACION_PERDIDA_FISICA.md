@@ -50,7 +50,7 @@ $$\mathcal{L}_{\text{LPTN}} = \frac{1}{M} \sum_{j=1}^{M} \mathbf{1}_{\text{on},j
 
 Garantiza coherencia energética entre caudal $Q$, velocidad $N$ (RPM) y potencia al eje $P_{\text{shaft}}$ (kW) transmitida por el tren CAT + caja 4:1:
 
-$$\mathcal{R}_P(t) = \frac{- \frac{\pi N^{3} \left(c_{0} + \frac{\Omega_{0} Q c_{1}}{N Q_{BEP}}\right)}{108000000} + P_{shaft}}{P_{ref}}$$
+$$\mathcal{R}_P(t) = \frac{- \frac{\pi N^{3} \left(c_{0} + \frac{N_{0} Q c_{1}}{N Q_{BEP}}\right)}{108000000} + P_{shaft}}{P_{ref}}$$
 
 $$\mathcal{L}_{\text{hydro}} = \frac{1}{M} \sum_{j=1}^{M} \mathbf{1}_{\text{on},j}\, \mathcal{R}_P(t_j)^2$$
 

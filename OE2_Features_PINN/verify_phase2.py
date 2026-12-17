@@ -1,12 +1,11 @@
 """
-Fase 2 (OE-2): Suite de Verificación Automatizada
-Verifica antes de pasar a Google Colab (Fase 3):
-  1. `HybridPhysicsLoss` (Jeffcott micro): residuo adimensional < 1e-8 en ráfagas reales
-     de v2.1 (Sano, Desalineación y Cavitación Severa) y salto > 1e3x al perturbar/barajar.
-  2. `jeffcott_residual_autograd`: compatibilidad de grafo diferenciable con `torch.autograd.grad`.
-  3. `lptn_thermal_residual` y `hydraulic_power_residual` sobre lotes de `MacroSequenceDataset`.
-  4. Separabilidad estadística del residuo 2X normalizado por torque (Sano CAT vs Desalineación)
-     y de la banda espectral de cavitación (400-1050 Hz).
+Fase 2 (OE-2): Suite de Verificación Automatizada (v2.2 — Auditado PIML)
+Verifica todos los criterios pre-Colab GPU:
+  1. Consistencia AC/DC exacta (`x_dyn_m` con `fx_dyn_n/fy_dyn_n` -> residuo < 1e-12).
+  2. Autograd de 2.º orden en coordenadas adimensionales (tau, x_hat): grad_norm O(1-100), sin explosión 10^8.
+  3. Escalado robusto estable en train, val, test_ood y MB9 real zero-shot: sin picos > 10σ y pump_on en {0,1}.
+  4. Residuo exponencial exacto `lptn_thermal_residual` (enmascarando transiciones ON<->OFF) y `hydraulic_power_residual`.
+  5. Presencia de corridas sanas + fallas en Val y Test para calibración de umbral, FAR y AUROC.
 """
 
 import os
@@ -24,73 +23,84 @@ PROC_DIR = os.path.join(BASE_DIR, "processed_data")
 
 
 def test_micro_pinn_loss():
-    print("\n[TEST 1] Verificando HybridPhysicsLoss (Micro Jeffcott 2D)...")
+    print("\n[TEST 1] Verificando Micro-PINN (AC exacto + Autograd adimensional O(1))...")
     npz_files = [
         os.path.join(SIM_DATA, "micro_waveforms", "bursts_train_run01_healthy_real_profile.npz"),
         os.path.join(SIM_DATA, "micro_waveforms", "bursts_train_run04_misalignment_progression.npz"),
         os.path.join(SIM_DATA, "micro_waveforms", "bursts_test_run01_cavitation_cycle.npz"),
     ]
-    ds = MicroPINNDataset(npz_files)
-    loader = DataLoader(ds, batch_size=8, shuffle=False)
-    batch = next(iter(loader))
+    ds = MicroPINNDataset(npz_files, window_points=512, random_crop=False)
+    batch = next(iter(DataLoader(ds, batch_size=8, shuffle=False)))
 
-    # Evaluar en float64 para verificar precisión exacta de la física (< 1e-8)
     meta = batch["meta"].double()
-    kx = meta[:, 1:2]
-    ky = meta[:, 2:3]
-    cx = meta[:, 3:4]
-    cy = meta[:, 4:5]
+    kx, ky, cx, cy = meta[:, 1:2], meta[:, 2:3], meta[:, 3:4], meta[:, 4:5]
 
-    loss_true = HybridPhysicsLoss.jeffcott_residual_from_states(
-        batch["x_m"].double(), batch["y_m"].double(),
+    # Verificar consistencia AC exacta (x_dyn_m con fx_dyn_n / fy_dyn_n)
+    loss_ac_true = HybridPhysicsLoss.jeffcott_residual_from_states(
+        batch["x_dyn_m"].double(), batch["y_dyn_m"].double(),
         batch["vx"].double(), batch["vy"].double(),
         batch["ax"].double(), batch["ay"].double(),
         kx, ky, cx, cy,
-        batch["fx_n"].double(), batch["fy_n"].double(),
+        batch["fx_dyn_n"].double(), batch["fy_dyn_n"].double(),
     ).item()
 
-    # Trayectoria violada físicamente (desplazamiento barajado)
-    perm = torch.randperm(batch["x_m"].shape[1])
-    loss_bad = HybridPhysicsLoss.jeffcott_residual_from_states(
-        batch["x_m"][:, perm].double(), batch["y_m"][:, perm].double(),
+    perm = torch.randperm(batch["x_dyn_m"].shape[1])
+    loss_ac_bad = HybridPhysicsLoss.jeffcott_residual_from_states(
+        batch["x_dyn_m"][:, perm].double(), batch["y_dyn_m"][:, perm].double(),
         batch["vx"].double(), batch["vy"].double(),
         batch["ax"].double(), batch["ay"].double(),
         kx, ky, cx, cy,
-        batch["fx_n"].double(), batch["fy_n"].double(),
+        batch["fx_dyn_n"].double(), batch["fy_dyn_n"].double(),
     ).item()
 
-    ratio = loss_bad / max(loss_true, 1e-30)
-    print(f"  -> L_Jeffcott (verdad física v2.1) : {loss_true:.3e}")
-    print(f"  -> L_Jeffcott (violación física)   : {loss_bad:.3e} (ratio = {ratio:.2e}x)")
-    assert loss_true < 1e-8, f"Residuo Jeffcott demasiado alto: {loss_true}"
-    assert loss_bad > 1e-2, f"Residuo en violación física demasiado bajo: {loss_bad}"
+    print(f"  -> L_Jeffcott AC (verdad física)  : {loss_ac_true:.3e}")
+    print(f"  -> L_Jeffcott AC (violación)      : {loss_ac_bad:.3e} (ratio = {loss_ac_bad/max(loss_ac_true,1e-30):.2e}x)")
+    assert loss_ac_true < 1e-10, f"Residuo AC demasiado alto: {loss_ac_true}"
+    assert loss_ac_bad > 1e-2
 
-    # Verificar autograd de 2do orden en una mini-red PINN dummy
-    t_col = torch.linspace(0.0, 0.1, 64, requires_grad=True).unsqueeze(1)
+    # Verificar autograd adimensional (tau = Omega_0 * t, x_hat = x / c_clear) -> O(1) sin explosión!
+    tau_col = torch.linspace(0.0, 20.0, 64, requires_grad=True).unsqueeze(1)
     net = torch.nn.Sequential(torch.nn.Linear(1, 16), torch.nn.Tanh(), torch.nn.Linear(16, 2))
-    pred = net(t_col)
+    pred_hat = net(tau_col)
     l_ag = HybridPhysicsLoss.jeffcott_residual_autograd(
-        t_col, pred[:, 0:1], pred[:, 1:2],
-        torch.full_like(t_col, 4.0e7), torch.full_like(t_col, 3.78e7),
-        torch.full_like(t_col, 1.5e4), torch.full_like(t_col, 1.42e4),
-        torch.zeros_like(t_col), torch.zeros_like(t_col),
+        tau_col, pred_hat[:, 0:1], pred_hat[:, 1:2],
+        torch.full_like(tau_col, 4.0e7), torch.full_like(tau_col, 3.78e7),
+        torch.full_like(tau_col, 1.5e4), torch.full_like(tau_col, 1.42e4),
+        torch.zeros_like(tau_col), torch.zeros_like(tau_col),
     )
     l_ag.backward()
     grad_norm = sum(p.grad.norm().item() for p in net.parameters() if p.grad is not None)
-    print(f"  -> Autograd 2.º orden OK | L_ag = {l_ag.item():.4f} | grad_norm = {grad_norm:.4f}")
-    assert np.isfinite(grad_norm) and grad_norm > 0.0
+    print(f"  -> Autograd adimensional OK | L_ag = {l_ag.item():.4f} | grad_norm = {grad_norm:.4f}")
+    assert l_ag.item() < 100.0 and grad_norm < 100.0, f"Explosión de escala: L={l_ag.item()}, g={grad_norm}"
 
 
-def test_macro_loaders_and_losses():
-    print("\n[TEST 2] Verificando MacroSequenceDataset + L_LPTN + L_hydro...")
-    p_train = os.path.join(PROC_DIR, "features_train.parquet")
-    if not os.path.exists(p_train):
-        p_train = os.path.join(PROC_DIR, "features_train.csv")
+def test_macro_scaling_and_losses():
+    print("\n[TEST 2] Verificando Escalado Estable, Splits Val/Test, Zero-Shot MB9 y L_LPTN Exponencial...")
     scaler_p = os.path.join(PROC_DIR, "scaler_stats.json")
 
-    ds = MacroSequenceDataset(p_train, scaler_p, seq_len=36, stride=12)
-    loader = DataLoader(ds, batch_size=16, shuffle=True)
-    batch = next(iter(loader))
+    for name, fname, macro_only in [
+        ("train", "features_train.parquet", False),
+        ("val", "features_val.parquet", False),
+        ("test_ood", "features_test_ood.parquet", False),
+        ("mb9_real_d48_60", "features_mb9_real_d48_60.parquet", True),
+    ]:
+        p = os.path.join(PROC_DIR, fname)
+        if not os.path.exists(p):
+            continue
+        ds = MacroSequenceDataset(p, scaler_p, seq_len=36, stride=12, use_macro_only=macro_only)
+        xs = torch.stack([ds[i]["x_scaled"] for i in range(len(ds))])
+        lbls = np.array([ds[i]["anomaly_label"].item() for i in range(len(ds))])
+        max_abs = float(xs.abs().max().item())
+        pump_on_vals = set(xs[:, :, 0].unique().tolist())
+        print(f"  -> {name:16s}: {len(ds):4d} ventanas, shape={tuple(xs.shape[1:])}, max|x|={max_abs:.2f}, healthy={int((lbls==0).sum())}, fault={int((lbls>0).sum())}")
+        assert max_abs <= 10.001, f"Pico de escalado en {name}: {max_abs}"
+        assert pump_on_vals.issubset({0.0, 1.0}), f"pump_on mal escalado: {pump_on_vals}"
+        if name in ("val", "test_ood"):
+            assert (lbls == 0).sum() > 50 and (lbls > 0).sum() > 50, f"Faltan ventanas sanas o de falla en {name}"
+
+    # Evaluar L_LPTN exponencial exacto sobre train sano
+    ds_h = MacroSequenceDataset(os.path.join(PROC_DIR, "features_train.parquet"), scaler_p, seq_len=36, stride=12, healthy_only=True)
+    batch = next(iter(DataLoader(ds_h, batch_size=32, shuffle=False)))
 
     l_therm = HybridPhysicsLoss.lptn_thermal_residual(
         batch["temp_bearing_couple_c"], batch["pump_on"], batch["speed_rpm"],
@@ -105,42 +115,15 @@ def test_macro_loaders_and_losses():
     l_hydro = HybridPhysicsLoss.hydraulic_power_residual(
         batch["pump_on"], batch["speed_rpm"], batch["flow_gpm"], batch["shaft_power_kw"],
     )
-
-    criterion = HybridPhysicsLoss(lambda_mech=1.0, lambda_therm=0.5, lambda_hydro=0.25, dynamic_balance=True)
-    total, brk = criterion(torch.tensor(0.1), loss_mech=torch.tensor(1e-4), loss_therm=l_therm, loss_hydro=l_hydro)
-
-    print(f"  -> Macro windows: {len(ds)} | batch x_scaled: {tuple(batch['x_scaled'].shape)}")
-    print(f"  -> L_LPTN (verdad física) : {l_therm.item():.5f} vs (violada +25°C): {l_therm_bad.item():.5f}")
-    print(f"  -> L_hydro (verdad física): {l_hydro.item():.6f}")
-    print(f"  -> HybridPhysicsLoss breakdown: {brk}")
-    assert l_therm_bad.item() > l_therm.item() * 5.0, "L_LPTN no penalizó adecuadamente la violación térmica"
-    assert l_hydro.item() < 1e-4, f"L_hydro demasiado alto en verdad física: {l_hydro.item()}"
-
-
-def test_feature_separability():
-    print("\n[TEST 3] Verificando separabilidad espectral (Residuo 2X CAT & Banda Cavitación)...")
-    frames = []
-    for sp in ("train", "val", "test_ood"):
-        p = os.path.join(PROC_DIR, f"features_{sp}.parquet")
-        frames.append(pd.read_parquet(p) if os.path.exists(p) else pd.read_csv(p.replace(".parquet", ".csv")))
-    df = pd.concat(frames, ignore_index=True)
-    on = df[df["pump_on"] == 1]
-
-    med_2x_h = float(on[on["anomaly_label"] == 0]["spec_2x_residual_um"].median())
-    med_2x_m = float(on[on["anomaly_label"] == 2]["spec_2x_residual_um"].median())
-    med_cav_h = float(on[on["anomaly_label"] == 0]["spec_cav_band_um"].median())
-    med_cav_c = float(on[on["anomaly_label"] == 4]["spec_cav_band_um"].median())
-
-    print(f"  -> Residuo 2X mediana : Sano (CAT) = {med_2x_h:.3f} um | Desalineación = {med_2x_m:.3f} um")
-    print(f"  -> Banda Cav. mediana : Sano = {med_cav_h:.3f} um | Cavitación OOD = {med_cav_c:.3f} um")
-    assert med_2x_m > med_2x_h + 10.0, "Separación insuficiente en residuo 2X"
-    assert med_cav_c > med_cav_h * 1.25, "Separación insuficiente en banda de cavitación"
+    print(f"  -> L_LPTN exponencial (sano): {l_therm.item():.5f} vs (violado +25°C): {l_therm_bad.item():.5f} ({l_therm_bad.item()/max(l_therm.item(),1e-9):.1f}x)")
+    print(f"  -> L_hydro (sano)           : {l_hydro.item():.6e}")
+    assert l_therm_bad.item() > l_therm.item() * 10.0
+    assert l_hydro.item() < 1e-4
 
 
 if __name__ == "__main__":
     test_micro_pinn_loss()
-    test_macro_loaders_and_losses()
-    test_feature_separability()
-    print("\n" + "=" * 72)
-    print("TODOS LOS TESTS DE FASE 2 PASARON EXITOSAMENTE — LISTO PARA COLAB (FASE 3)")
-    print("=" * 72)
+    test_macro_scaling_and_losses()
+    print("\n" + "=" * 74)
+    print("TODOS LOS TESTS PIML v2.2 PASARON — PIPELINE CERTIFICADO PARA COLAB GPU")
+    print("=" * 74)

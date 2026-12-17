@@ -96,9 +96,11 @@ def run_dataset_generation():
         ("train_run04_misalignment_progression", "misalignment_progression", 36.0, 104, train_dir, (0.0, 36.0)),
         ("train_run05_lube_pressure_drop", "lube_pressure_drop", 36.0, 105, train_dir, None),
         # --- VALIDATION SET (Días MB9 36-48 exclusivamente) ---
+        ("val_run00_healthy", "healthy", 12.0, 200, val_dir, (36.0, 48.0)),
         ("val_run01_lube_pressure_drop", "lube_pressure_drop", 12.0, 201, val_dir, (36.0, 48.0)),
         ("val_run02_unbalance_progression", "unbalance_progression", 12.0, 202, val_dir, (36.0, 48.0)),
         # --- TEST / OOD SET (Días MB9 48-60 exclusivamente + paramétrica OOD) ---
+        ("test_run00_healthy", "healthy", 12.0, 300, test_dir, (48.0, 60.0)),
         ("test_run01_cavitation_cycle", "cavitation_cycle", 12.0, 301, test_dir, (48.0, 60.0)),
         ("test_run02_compound_unb_lube", "compound_unb_lube", 12.0, 302, test_dir, (48.0, 60.0)),
         ("test_run03_ood_extreme_stress", "ood_extreme_stress", 20.0, 303, test_dir, None),

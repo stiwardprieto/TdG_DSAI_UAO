@@ -4,8 +4,10 @@ train_run02_healthy_continuous,train,healthy,parametric_coupled,30.0,4320,100.0,
 train_run03_unbalance_progression,train,unbalance_progression,mb9_d0_36,36.0,5184,71.7,622,66.46
 train_run04_misalignment_progression,train,misalignment_progression,mb9_d0_36,36.0,5184,71.7,622,72.06
 train_run05_lube_pressure_drop,train,lube_pressure_drop,parametric_coupled,36.0,5184,100.0,864,63.58
+val_run00_healthy,val,healthy,mb9_d36_48,12.0,1728,59.7,171,97.01
 val_run01_lube_pressure_drop,val,lube_pressure_drop,mb9_d36_48,12.0,1728,59.7,171,93.62
 val_run02_unbalance_progression,val,unbalance_progression,mb9_d36_48,12.0,1728,59.7,171,91.67
+test_run00_healthy,test_ood,healthy,mb9_d48_60,12.0,1728,49.3,143,97.23
 test_run01_cavitation_cycle,test_ood,cavitation_cycle,mb9_d48_60,12.0,1728,49.3,143,90.63
 test_run02_compound_unb_lube,test_ood,compound_unb_lube,mb9_d48_60,12.0,1728,49.3,143,94.41
 test_run03_ood_extreme_stress,test_ood,ood_extreme_stress,parametric_coupled,20.0,2880,100.0,480,83.86
