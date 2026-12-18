@@ -10,9 +10,16 @@ OE1_Sim/data/test_ood/*.csv
 OE2_Features_PINN/processed_data/*.parquet
 OE2_Features_PINN/processed_data/*.csv
 OE3_Models_Colab/thesis_colab_bundle.zip
-OE3_Models_Colab/results_track_a/
-OE3_Models_Colab/results_track_b/
+OE3_Models_Colab/results_track_a/*.pt
+OE3_Models_Colab/results_track_b/*.pt
 OE3_Models_Colab/results_phase3_polish/*.pt
+
+# Office temporary lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx
+Presentacion_Avance_Prof_Paniagua.pptx
+Presentacion_Avance_Prof_Paniagua_v2.pptx
 
 # LaTeX auxiliary files
 *.synctex.gz
