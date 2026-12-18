@@ -13,6 +13,8 @@ OE3_Models_Colab/thesis_colab_bundle.zip
 OE3_Models_Colab/results_track_a/*.pt
 OE3_Models_Colab/results_track_b/*.pt
 OE3_Models_Colab/results_phase3_polish/*.pt
+OE4_LNN_Diagnosis/handoff_data/*.npz
+OE4_LNN_Diagnosis/results/*.pt
 
 # Office temporary lock files
 ~$*.pptx

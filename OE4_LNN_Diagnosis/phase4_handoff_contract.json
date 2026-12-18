@@ -1,0 +1,296 @@
+{
+  "version": "phase4_handoff_v1.0",
+  "dt_nominal_s": 600.0,
+  "checkpoints": {
+    "synthetic_35f": "ltc_phys_35f_s42_best.pt",
+    "real_mb9_25f": "ltc_phys_25f_zeroshot_mb9_s42_best.pt"
+  },
+  "label_taxonomy": {
+    "0": "healthy",
+    "1": "unbalance_progression (ID)",
+    "2": "misalignment_progression (ID)",
+    "3": "lube_pressure_drop (ID)",
+    "4": "cavitation_cycle (OOD)",
+    "5": "compound_unb_lube (OOD)",
+    "6": "ood_extreme_stress (OOD)"
+  },
+  "step_feature_vector_spec": {
+    "z_seq": 16,
+    "recon_err_step": 1,
+    "r_lptn_de_step": 1,
+    "r_lptn_nde_step": 1,
+    "r_hydro_step": 1,
+    "total_handoff_dim": 20,
+    "note": "Concatenating z_seq (16) + 4 physics/recon channels = 20-D compact OE-2 representation; x_scaled also saved for ablation."
+  },
+  "splits": {
+    "train": {
+      "n_windows": 4007,
+      "latent_dim": 16,
+      "seq_len": 36,
+      "n_features": 35,
+      "window_label_counts": {
+        "0": 2321,
+        "1": 562,
+        "2": 605,
+        "3": 519
+      },
+      "window_stats": {
+        "recon_err_mean": 0.4523468613624573,
+        "R_LPTN_DE_mean": 1.1144535541534424,
+        "R_LPTN_NDE_mean": 0.9539177417755127,
+        "R_hydro_mean": 0.007345314137637615
+      },
+      "runs": {
+        "train_run01_healthy_real_profile": {
+          "n_steps": 4320,
+          "on_ratio": 0.7011574074074074,
+          "label_counts": {
+            "0": 4320
+          },
+          "mean_recon_err_on": 0.36362525820732117,
+          "mean_r_lptn_de": 1.0487594604492188,
+          "mean_r_lptn_nde": 0.7821791172027588
+        },
+        "train_run02_healthy_continuous": {
+          "n_steps": 4320,
+          "on_ratio": 1.0,
+          "label_counts": {
+            "0": 4320
+          },
+          "mean_recon_err_on": 0.06779344379901886,
+          "mean_r_lptn_de": 0.4747923016548157,
+          "mean_r_lptn_nde": 0.30819931626319885
+        },
+        "train_run03_unbalance_progression": {
+          "n_steps": 5184,
+          "on_ratio": 0.7173996913580247,
+          "label_counts": {
+            "0": 1815,
+            "1": 3369
+          },
+          "mean_recon_err_on": 0.9597072005271912,
+          "mean_r_lptn_de": 2.4463860988616943,
+          "mean_r_lptn_nde": 2.234116315841675
+        },
+        "train_run04_misalignment_progression": {
+          "n_steps": 5184,
+          "on_ratio": 0.7173996913580247,
+          "label_counts": {
+            "0": 1555,
+            "2": 3629
+          },
+          "mean_recon_err_on": 1.1714428663253784,
+          "mean_r_lptn_de": 0.8296698927879333,
+          "mean_r_lptn_nde": 0.6257658004760742
+        },
+        "train_run05_lube_pressure_drop": {
+          "n_steps": 5184,
+          "on_ratio": 1.0,
+          "label_counts": {
+            "0": 2074,
+            "3": 3110
+          },
+          "mean_recon_err_on": 0.30912867188453674,
+          "mean_r_lptn_de": 0.6143948435783386,
+          "mean_r_lptn_nde": 0.6453152894973755
+        }
+      }
+    },
+    "val": {
+      "n_windows": 849,
+      "latent_dim": 16,
+      "seq_len": 36,
+      "n_features": 35,
+      "window_label_counts": {
+        "0": 488,
+        "1": 188,
+        "3": 173
+      },
+      "window_stats": {
+        "recon_err_mean": 0.4186328649520874,
+        "R_LPTN_DE_mean": 1.5165852308273315,
+        "R_LPTN_NDE_mean": 1.3619213104248047,
+        "R_hydro_mean": 0.00461594108492136
+      },
+      "runs": {
+        "val_run00_healthy": {
+          "n_steps": 1728,
+          "on_ratio": 0.5972222222222222,
+          "label_counts": {
+            "0": 1728
+          },
+          "mean_recon_err_on": 0.46808141469955444,
+          "mean_r_lptn_de": 0.8755181431770325,
+          "mean_r_lptn_nde": 0.6860153675079346
+        },
+        "val_run01_lube_pressure_drop": {
+          "n_steps": 1728,
+          "on_ratio": 0.5972222222222222,
+          "label_counts": {
+            "0": 691,
+            "3": 1037
+          },
+          "mean_recon_err_on": 0.6920305490493774,
+          "mean_r_lptn_de": 1.329526662826538,
+          "mean_r_lptn_nde": 1.318569302558899
+        },
+        "val_run02_unbalance_progression": {
+          "n_steps": 1728,
+          "on_ratio": 0.5972222222222222,
+          "label_counts": {
+            "0": 605,
+            "1": 1123
+          },
+          "mean_recon_err_on": 0.9589920043945312,
+          "mean_r_lptn_de": 2.4386587142944336,
+          "mean_r_lptn_nde": 2.174842596054077
+        }
+      }
+    },
+    "test_ood": {
+      "n_windows": 1324,
+      "latent_dim": 16,
+      "seq_len": 36,
+      "n_features": 35,
+      "window_label_counts": {
+        "0": 666,
+        "4": 216,
+        "5": 202,
+        "6": 240
+      },
+      "window_stats": {
+        "recon_err_mean": 0.8656385540962219,
+        "R_LPTN_DE_mean": 1.126691460609436,
+        "R_LPTN_NDE_mean": 0.7105907201766968,
+        "R_hydro_mean": 0.02932318113744259
+      },
+      "runs": {
+        "test_run00_healthy": {
+          "n_steps": 1728,
+          "on_ratio": 0.4930555555555556,
+          "label_counts": {
+            "0": 1728
+          },
+          "mean_recon_err_on": 0.3540562391281128,
+          "mean_r_lptn_de": 1.0648446083068848,
+          "mean_r_lptn_nde": 0.8353905081748962
+        },
+        "test_run01_cavitation_cycle": {
+          "n_steps": 1728,
+          "on_ratio": 0.4930555555555556,
+          "label_counts": {
+            "0": 432,
+            "4": 1296
+          },
+          "mean_recon_err_on": 3.265901565551758,
+          "mean_r_lptn_de": 1.0659523010253906,
+          "mean_r_lptn_nde": 0.81843101978302
+        },
+        "test_run02_compound_unb_lube": {
+          "n_steps": 1728,
+          "on_ratio": 0.4930555555555556,
+          "label_counts": {
+            "0": 519,
+            "5": 1209
+          },
+          "mean_recon_err_on": 0.5183291435241699,
+          "mean_r_lptn_de": 1.254628300666809,
+          "mean_r_lptn_nde": 1.0438250303268433
+        },
+        "test_run03_ood_extreme_stress": {
+          "n_steps": 2880,
+          "on_ratio": 1.0,
+          "label_counts": {
+            "0": 1441,
+            "6": 1439
+          },
+          "mean_recon_err_on": 1.186133623123169,
+          "mean_r_lptn_de": 1.1357135772705078,
+          "mean_r_lptn_nde": 0.3750118315219879
+        }
+      }
+    },
+    "mb9_real_d0_36": {
+      "n_windows": 859,
+      "latent_dim": 16,
+      "seq_len": 36,
+      "n_features": 25,
+      "window_label_counts": {
+        "0": 859
+      },
+      "window_stats": {
+        "recon_err_mean": 0.5229692459106445,
+        "R_LPTN_DE_mean": 1.1423380374908447,
+        "R_LPTN_NDE_mean": 0.8179928660392761,
+        "R_hydro_mean": 0.01516667939722538
+      },
+      "runs": {
+        "mb9_real_zero_shot_d48_60": {
+          "n_steps": 5184,
+          "on_ratio": 0.7173996913580247,
+          "label_counts": {
+            "0": 5184
+          },
+          "mean_recon_err_on": 0.7256100177764893,
+          "mean_r_lptn_de": 1.1348776817321777,
+          "mean_r_lptn_nde": 0.8146718144416809
+        }
+      }
+    },
+    "mb9_real_d36_48": {
+      "n_windows": 283,
+      "latent_dim": 16,
+      "seq_len": 36,
+      "n_features": 25,
+      "window_label_counts": {
+        "0": 283
+      },
+      "window_stats": {
+        "recon_err_mean": 0.40146079659461975,
+        "R_LPTN_DE_mean": 1.1585413217544556,
+        "R_LPTN_NDE_mean": 0.8743212819099426,
+        "R_hydro_mean": 0.004282893147319555
+      },
+      "runs": {
+        "mb9_real_zero_shot_d48_60": {
+          "n_steps": 1728,
+          "on_ratio": 0.5972222222222222,
+          "label_counts": {
+            "0": 1728
+          },
+          "mean_recon_err_on": 0.6611712574958801,
+          "mean_r_lptn_de": 1.1473524570465088,
+          "mean_r_lptn_nde": 0.8756093382835388
+        }
+      }
+    },
+    "mb9_real_d48_60": {
+      "n_windows": 283,
+      "latent_dim": 16,
+      "seq_len": 36,
+      "n_features": 25,
+      "window_label_counts": {
+        "0": 283
+      },
+      "window_stats": {
+        "recon_err_mean": 0.31000691652297974,
+        "R_LPTN_DE_mean": 1.363977074623108,
+        "R_LPTN_NDE_mean": 1.0189714431762695,
+        "R_hydro_mean": 0.0050937882624566555
+      },
+      "runs": {
+        "mb9_real_zero_shot_d48_60": {
+          "n_steps": 1728,
+          "on_ratio": 0.4930555555555556,
+          "label_counts": {
+            "0": 1728
+          },
+          "mean_recon_err_on": 0.6196743249893188,
+          "mean_r_lptn_de": 1.3508249521255493,
+          "mean_r_lptn_nde": 1.0205188989639282
+        }
+      }
+    }
+  }
+}

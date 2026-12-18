@@ -90,8 +90,8 @@ flowchart LR
 - **Goal:** Incorporate Prof. Paniagua's Dec 18 feedback, independently verify Phases 1–3, freeze the OE-3 schema, and kick off the **Paper 1 (SLR)** PRISMA protocol.
 - **Rommel:**
   - [ ] Log and integrate Prof. Paniagua's Dec 18 feedback into Sprint 6–10 priorities.
-  - [ ] Export and verify `extract_phase4_features()` handoff tensors (OE-2 latent states + physics residuals + timestamps).
-  - [ ] **[SLR]** Co-define PRISMA research questions (RQs), search strings (PINNs + LNNs/continuous-time models + rotating machinery PHM / prescriptive RUL), and target journal.
+  - [x] Export and verify `extract_phase4_features()` handoff tensors (OE-2 latent states + physics residuals + timestamps) → `OE4_LNN_Diagnosis/export_phase4_features.py` & `phase4_handoff_contract.json`.
+  - [x] **[SLR]** Co-define PRISMA research questions (RQs), search strings (PINNs + LNNs/continuous-time models + rotating machinery PHM / prescriptive RUL), and target journal → `Paper1_SLR/SLR_PRISMA_PROTOCOL.md`.
 - **Jacobo:**
   - [ ] Clean-machine reproduction: run `generate_dataset.py` → `spectral_features.py` → `verify_phase2.py`.
   - [ ] Independent math/physics audit of `OE1_Sim/config.py`, `simulator.py`, and `FORMULACION_PERDIDA_FISICA.md`.
