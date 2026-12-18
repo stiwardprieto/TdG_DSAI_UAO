@@ -2,7 +2,10 @@
 
 **Project:** *Marco metodológico para la prescripción de anomalías en dispositivos rotodinámicos basado en PINNs y LNNs* (OCENSA Miraflores — Sulzer Bingham 8x10x13B MSD, Unit MB9)  
 **Team:** Rommel Stiward Prieto & Jacobo Unzueta | **Advisor:** Prof. Paniagua  
-**Target Milestone:** **Complete First Draft of Thesis (`Plantilla.tex` → PDF) by February 15, 2027**
+**Target Milestones (Feb 15, 2027):**
+1. **Complete First Draft of Thesis** (`Plantilla.tex` → PDF)
+2. **Paper 1 — Systematic Literature Review (SLR)** *(PRISMA-guided, submission-ready draft by Sprint 9)*
+3. **Paper 2 — Original Research / Results Article** *(complete draft by Sprint 12)*
 
 ---
 
@@ -15,30 +18,37 @@ For a 2-person ML research team on a ~3-month thesis execution window, **1-week 
 | :--- | :--- | :--- | :--- |
 | **Sprint Planning** | Day 1 (Mon/Fri) | 15–20 min | Freeze sprint goal, data/schema contract, and owner per task. |
 | **Mid-Sprint Check** | Day 4 | 10 min (async) | Verify local smoke test, zero leakage, and Colab credit burn before multi-seed GPU runs. |
-| **Sprint Review & Merge** | Day 7 | 20–30 min | Review JSON metrics + figures, cross-review PRs, merge to `main`, and commit that sprint's LaTeX updates. |
+| **Sprint Review & Merge** | Day 7 | 20–30 min | Review JSON metrics + figures, cross-review PRs, merge to `main`, and commit that sprint's LaTeX/paper updates. |
 
 ### 5 Non-Negotiable ML Guardrails
 1. **Smoke-Test Before GPU:** Every new model passes a fast local CPU smoke test (`.venv`) before launching multi-seed Colab T4 runs (protecting our ~800 CU budget).
-2. **Chronological Splits & Multi-Seed Gate:** No result enters `Plantilla.tex` unless evaluated on chronologically disjoint splits across $\ge 3$ random seeds (reporting mean $\pm$ std).
+2. **Chronological Splits & Multi-Seed Gate:** No result enters `Plantilla.tex` or Paper 2 unless evaluated on chronologically disjoint splits across $\ge 3$ random seeds (reporting mean $\pm$ std).
 3. **Contract-First Handoffs:** Every phase exports versioned JSON metrics and fixed input/output schemas (e.g., `extract_phase4_features()`).
-4. **Write-as-You-Go:** LaTeX tables, equations, and vector figures are drafted immediately after each experiment finishes—never deferred to February.
-5. **Git & NDA Hygiene:** Work on feature branches (`feat/oe3-...`, `docs/ch3-...`), cross-review before merging to `main`, and never commit raw OCENSA CSVs or `Curvas/` PDFs.
+4. **Single-Source Writing (Write Once, Reuse Twice):** The SLR feeds Thesis Ch. 2 + `Tesis_DS-AI.bib`; OE-1–OE-4 JSONs and vector figures feed both the Thesis and Paper 2 directly.
+5. **Git & NDA Hygiene:** Work on feature branches (`feat/oe3-...`, `docs/slr-...`), cross-review before merging to `main`, and never commit raw OCENSA CSVs or `Curvas/` PDFs.
 
 ---
 
-## 2. Roadmap Overview (12 Sprints Total)
+## 2. Roadmap Overview (12 Sprints + 2 Publication Tracks)
 
 ```mermaid
 flowchart LR
     S1["S1–S2 (Nov 20–Dec 3)<br/>OE-1: MB9 Calibration<br/>& Physics Sim v2.1 ✓"]
     S3["S3–S4 (Dec 4–18)<br/>OE-2: PINN & LTCAE<br/>+ Dec 18 Check-In ✓"]
-    S5["S5–S6 (Dec 19–Jan 3)<br/>Validation, Ch. 1–3<br/>& Holiday Buffer"]
-    S7["S7–S8 (Jan 4–17)<br/>OE-3: LNN Diagnosis<br/>& Irregular-Δt"]
-    S9["S9–S10 (Jan 18–31)<br/>OE-4: Counterfactual<br/>ΔRUL Prescription"]
-    S11["S11–S12 (Feb 1–15)<br/>Integration, QA &<br/>First Draft PDF"]
+    S5["S5–S6 (Dec 19–Jan 3)<br/>Validation, Ch. 1–3<br/>+ SLR Protocol & Search"]
+    S7["S7–S8 (Jan 4–17)<br/>OE-3: LNN Diagnosis<br/>+ SLR Screening & Draft"]
+    S9["S9–S10 (Jan 18–31)<br/>OE-4: ΔRUL Engine<br/>+ SLR Final / Paper 2 Outline"]
+    S11["S11–S12 (Feb 1–15)<br/>Thesis First Draft PDF<br/>+ Paper 2 Results Draft"]
 
     S1 --> S3 --> S5 --> S7 --> S9 --> S11
 ```
+
+### Publication Track Summary
+| Deliverable | Active Sprints | Target State by Feb 15, 2027 | Reuse Synergy |
+| :--- | :---: | :--- | :--- |
+| **Thesis First Draft (`Plantilla.tex`)** | S5–S12 | Complete compiled PDF (Ch. 1–6 + Bib) | Core master document |
+| **Paper 1: SLR Article (PRISMA)** | S5–S9 | Submission-ready draft (ready for advisor sign-off) | Directly populates Thesis Ch. 2 & `Tesis_DS-AI.bib` |
+| **Paper 2: Results Article** | S10–S12 | Complete manuscript draft (journal/conference template) | Distills Thesis Ch. 3–6, vector figures & JSON metrics |
 
 ---
 
@@ -76,90 +86,93 @@ flowchart LR
 
 ## 4. Upcoming Sprints (Sprints 5–12 | Dec 19, 2026 – Feb 15, 2027)
 
-### Sprint 5 (Dec 19 – Dec 26, 2026) — *Independent Validation, Advisor Feedback & Holiday Buffer I*
-- **Goal:** Incorporate Prof. Paniagua's Dec 18 feedback, independently verify Phases 1–3 on a clean machine, and freeze the Phase 4 (OE-3) handoff schema. *(Lightened for holidays.)*
+### Sprint 5 (Dec 19 – Dec 26, 2026) — *Validation, Advisor Feedback & SLR Protocol (Holiday Buffer I)*
+- **Goal:** Incorporate Prof. Paniagua's Dec 18 feedback, independently verify Phases 1–3, freeze the OE-3 schema, and kick off the **Paper 1 (SLR)** PRISMA protocol.
 - **Rommel:**
-  - [ ] Log and integrate Prof. Paniagua's Dec 18 review feedback into Sprint 6–10 priorities.
+  - [ ] Log and integrate Prof. Paniagua's Dec 18 feedback into Sprint 6–10 priorities.
   - [ ] Export and verify `extract_phase4_features()` handoff tensors (OE-2 latent states + physics residuals + timestamps).
+  - [ ] **[SLR]** Co-define PRISMA research questions (RQs), search strings (PINNs + LNNs/continuous-time models + rotating machinery PHM / prescriptive RUL), and target journal.
 - **Jacobo:**
   - [ ] Clean-machine reproduction: run `generate_dataset.py` → `spectral_features.py` → `verify_phase2.py`.
   - [ ] Independent math/physics audit of `OE1_Sim/config.py`, `simulator.py`, and `FORMULACION_PERDIDA_FISICA.md`.
-- **DoD:** Both machines reproduce Phases 1–2 cleanly; advisor action items logged; Phase 4 data contract frozen.
+  - [ ] **[SLR]** Draft formal PRISMA protocol (databases: Scopus, IEEE Xplore, Web of Science, ScienceDirect; inclusion/exclusion criteria).
+- **DoD:** Both machines reproduce Phases 1–2 cleanly; Phase 4 data contract frozen; SLR PRISMA protocol locked.
 
-### Sprint 6 (Dec 27, 2026 – Jan 3, 2027) — *Manuscript Catch-Up (Ch. 1–3) & OE-3 Design (Holiday Buffer II)*
-- **Goal:** Bring `Plantilla.tex` completely up to date through OE-2 and lock the OE-3 experimental protocol before heavy GPU work resumes.
+### Sprint 6 (Dec 27, 2026 – Jan 3, 2027) — *Ch. 1–3 Catch-Up, OE-3 Design & SLR Search (Holiday Buffer II)*
+- **Goal:** Bring `Plantilla.tex` up to date through OE-2, lock the OE-3 protocol, and complete SLR database retrieval & title/abstract screening.
 - **Rommel:**
-  - [ ] Scaffold `OE4_LNN_Diagnosis/` (data loader with irregular-$\Delta t$ / packet-dropout sampler + Colab notebook template).
-  - [ ] Review Jacobo's LaTeX updates and figures for Ch. 1–3.
+  - [ ] Scaffold `OE4_LNN_Diagnosis/` (irregular-$\Delta t$ / packet-dropout sampler + Colab notebook template).
+  - [ ] **[SLR]** Independent second-reviewer pass on title/abstract screening to resolve disagreements (inter-rater check).
 - **Jacobo:**
-  - [ ] Update `Plantilla.tex` & `Tesis_DS-AI.bib` (CAT 16-cyl + 4:1 gearbox, OE-1 Sim-to-Real tables, OE-2 SymPy equations & Phase 3 benchmark tables).
-  - [ ] Generate publication-grade vector figures (`.pdf`/`.svg`) from `track_a_metrics.json`, `track_b_metrics.json`, and `polish_metrics.json`.
-  - [ ] Freeze the OE-3 stress-test grid (`0%, 20%, 40%, 60%` packet dropout) and metric suite.
-- **DoD:** `Plantilla.tex` compiles cleanly with Phases 1–3 documented; OE-3 protocol & scaffold ready.
+  - [ ] Update `Plantilla.tex` & `Tesis_DS-AI.bib` (CAT 16-cyl + 4:1 gearbox, OE-1 Sim-to-Real tables, OE-2 SymPy equations & Phase 3 benchmark tables) + vector figures from Phase 3 JSONs.
+  - [ ] Freeze OE-3 stress-test grid (`0%, 20%, 40%, 60%` packet dropout) and metric suite.
+  - [ ] **[SLR]** Run database queries, deduplicate records, complete title/abstract screening, and log PRISMA flow counts (syncing BibTeX into `Tesis_DS-AI.bib`).
+- **DoD:** `Plantilla.tex` compiles with Phases 1–3; OE-3 scaffold ready; SLR shortlisted corpus & PRISMA flow counts complete.
 
-### Sprint 7 (Jan 4 – Jan 10, 2027) — *OE-3: LNN/CfC & Discrete Baselines Implementation*
-- **Goal:** Implement and smoke-test continuous-time LNN/CfC fault diagnosis against matched discrete baselines across all 6 regimes (Healthy, Unbalance, Misalignment, Lube Drop, Cavitation, Compound).
+### Sprint 7 (Jan 4 – Jan 10, 2027) — *OE-3: LNN/CfC Baselines + SLR Full-Text Extraction*
+- **Goal:** Implement and smoke-test continuous-time LNN/CfC fault diagnosis vs. discrete baselines, while completing full-text data extraction for the SLR.
 - **Rommel:**
-  - [ ] Implement $\Delta t$-aware **CfC / LTC classifier** in `OE4_LNN_Diagnosis/`.
-  - [ ] Implement matched-parameter discrete baselines (**LSTM**, **TCN**, **MLP**).
+  - [ ] Implement $\Delta t$-aware **CfC / LTC classifier** + matched discrete baselines (**LSTM**, **TCN**, **MLP**) in `OE4_LNN_Diagnosis/`.
   - [ ] Pass local `.venv` CPU smoke test and verify zero chronological leakage.
+  - [ ] **[SLR]** Extract structured data for half of the shortlisted papers (physics formulation, continuous-time vs. discrete handling, validation datasets).
 - **Jacobo:**
-  - [ ] Build the OE-3 evaluation harness: **macro-F1**, per-class confusion matrices, **detection delay (min)**, and **calibration (ECE)**.
-  - [ ] Verify class balance, stratification, and irregular-$\Delta t$ mask integrity across train/val/test runs.
-- **DoD:** Full OE-3 training + evaluation pipeline passes end-to-end smoke test locally; ready for Colab GPU sweep.
+  - [ ] Build OE-3 evaluation harness: **macro-F1**, per-class confusion matrices (6 regimes), **detection delay (min)**, and **calibration (ECE)**.
+  - [ ] **[SLR]** Extract structured data for the remaining shortlisted papers and consolidate the comparative synthesis matrix (`.csv`/Markdown).
+- **DoD:** OE-3 pipeline passes local smoke test; SLR extraction matrix 100% populated.
 
-### Sprint 8 (Jan 11 – Jan 17, 2027) — *OE-3: Multi-Seed GPU Ablations, MB9 Sanity Check & LaTeX*
-- **Goal:** Run full multi-seed Colab T4 ablations, validate robustness under irregular sampling, and draft the OE-3 thesis section.
+### Sprint 8 (Jan 11 – Jan 17, 2027) — *OE-3: GPU Ablations, LaTeX + SLR Manuscript Draft*
+- **Goal:** Complete multi-seed Colab T4 ablations for OE-3 and produce the first complete draft of **Paper 1 (SLR)**.
 - **Rommel:**
-  - [ ] Execute multi-seed (`>= 3` seeds) Colab T4 runs across dropout rates (`0%–60%`) and commit `oe3_metrics.json`.
-  - [ ] Run Sim-to-Real false-alarm sanity check on unseen MB9 Days 48–60.
+  - [ ] Execute multi-seed (`>= 3` seeds) Colab T4 runs across dropout rates (`0%–60%`) and commit `oe3_metrics.json`; run MB9 Days 48–60 false-alarm sanity check.
+  - [ ] **[SLR]** Draft technical taxonomy, comparative analysis (PINNs vs. LNNs vs. hybrid PHM), and research-gap section positioning our thesis contribution.
 - **Jacobo:**
-  - [ ] Run statistical significance checks across seeds and compound-fault error analysis.
-  - [ ] Generate OE-3 vector figures (F1 vs. packet dropout, confusion matrices, calibration curves).
-  - [ ] Draft OE-3 methodology & results subsections in `Plantilla.tex`.
-- **DoD:** Multi-seed `oe3_metrics.json` on `main`; OE-3 LaTeX section + figures drafted. *(Optional quick advisor touchpoint.)*
+  - [ ] Run OE-3 statistical significance checks, compound-fault error analysis, vector figures, and draft OE-3 in `Plantilla.tex`.
+  - [ ] **[SLR]** Draft Abstract, Introduction, PRISMA Methodology (with flow diagram), bibliometric/trend charts, and Conclusions → **SLR Manuscript v1**.
+- **DoD:** Multi-seed `oe3_metrics.json` on `main`; OE-3 LaTeX drafted; **SLR Manuscript v1** complete.
 
-### Sprint 9 (Jan 18 – Jan 24, 2027) — *OE-4: Counterfactual $\Delta\text{RUL}$ Engine & Safety Constraints*
-- **Goal:** Build and verify the physics-constrained prescriptive optimizer that recommends safe operational setpoints to extend Remaining Useful Life ($\Delta\text{RUL}$).
+### Sprint 9 (Jan 18 – Jan 24, 2027) — *OE-4: Counterfactual $\Delta\text{RUL}$ Engine + SLR Submission Polish*
+- **Goal:** Build and verify the physics-constrained prescriptive optimizer and finalize **Paper 1 (SLR)** for advisor review/submission.
 - **Rommel:**
   - [ ] Build `OE5_Prescription/` counterfactual optimizer using `simulator.py` (`reset()/step()`) + frozen OE-2/OE-3 models.
-  - [ ] Encode decision variables (RPM derating, lube pressure boost, flow/discharge setpoint) and hard safety constraints ($T_{\text{brg}} < 88^\circ\text{C}$, $Q > Q_{\text{MCSF}}$, $\text{NPSH}_a > \text{NPSH}_r$, API 670 / ISO 20816-3 limits).
-  - [ ] Benchmark end-to-end inference + prescription latency.
+  - [ ] Encode decision variables (RPM derating, lube pressure boost, flow/discharge setpoint) and hard safety constraints ($T_{\text{brg}} < 88^\circ\text{C}$, $Q > Q_{\text{MCSF}}$, $\text{NPSH}_a > \text{NPSH}_r$, API 670 / ISO 20816-3).
+  - [ ] **[SLR]** Technical proofread & consistency check of **Paper 1 (SLR)**; sync finalized taxonomy into Thesis Ch. 2.
 - **Jacobo:**
-  - [ ] Build constraint-violation & operational-feasibility validator (realistic ramp rates, stability under sensor noise).
-  - [ ] Design 3–4 benchmark fault scenarios (incipient misalignment, lube pressure drop, cavitation onset, compound fault).
-- **DoD:** End-to-end loop (`Telemetry → OE-2 → OE-3 → OE-4 Prescription`) runs cleanly with 0% safety-constraint violations on smoke scenarios.
+  - [ ] Build constraint-violation & operational-feasibility validator + 3–4 benchmark fault scenarios (misalignment, lube drop, cavitation, compound).
+  - [ ] **[SLR]** Format **Paper 1 (SLR)** into target journal LaTeX template, verify all references & PRISMA checklist → **SLR Submission-Ready Draft**.
+- **DoD:** End-to-end loop (`Telemetry → OE-2 → OE-3 → OE-4`) runs with 0% constraint violations; **Paper 1 (SLR) ready for advisor sign-off**.
 
-### Sprint 10 (Jan 25 – Jan 31, 2027) — *OE-4: Pareto Evaluation, Case Studies & LaTeX*
-- **Goal:** Quantify throughput-vs-$\Delta\text{RUL}$ trade-offs across fault scenarios and draft the OE-4 thesis section.
+### Sprint 10 (Jan 25 – Jan 31, 2027) — *OE-4: Pareto Evaluation, LaTeX + Paper 2 (Results) Outline*
+- **Goal:** Quantify throughput-vs-$\Delta\text{RUL}$ trade-offs, close all technical experiments, and launch **Paper 2 (Results Article)**.
 - **Rommel:**
-  - [ ] Run full counterfactual Pareto sweep (**throughput cost vs. $\Delta\text{RUL}$ gain**) across test scenarios and commit `oe4_metrics.json`.
-  - [ ] Package reproducible end-to-end pipeline script/notebook demonstrating all 4 objectives together.
+  - [ ] Run full counterfactual Pareto sweep (**throughput cost vs. $\Delta\text{RUL}$ gain**) across test scenarios and commit `oe4_metrics.json`; package end-to-end demo notebook.
+  - [ ] **[Paper 2]** Set up target journal/conference LaTeX template and outline **Results Article** (Abstract, Intro, Methodology, Experimental Setup, Results, Discussion), selecting top 5–6 headline figures/tables.
 - **Jacobo:**
-  - [ ] Audit prescribed trajectories for operational realism across all 3–4 case studies (*Do-Nothing* vs. *Prescribed Action*).
-  - [ ] Generate OE-4 vector figures (Pareto frontier, RUL trajectory comparisons, constraint-margin plots).
-  - [ ] Draft OE-4 methodology & results subsections in `Plantilla.tex`.
-- **DoD:** `oe4_metrics.json` on `main`; OE-4 LaTeX section + case-study figures drafted; all core technical work complete.
+  - [ ] Audit prescribed trajectories across all 3–4 case studies (*Do-Nothing* vs. *Prescribed*), generate OE-4 vector figures, and draft OE-4 in `Plantilla.tex`.
+  - [ ] **[Paper 2]** Prepare compact publication-ready versions of the headline tables (Sim-to-Real MB9, Track A/B, OE-3 irregular-$\Delta t$, OE-4 $\Delta\text{RUL}$ Pareto).
+- **DoD:** `oe4_metrics.json` on `main`; OE-4 LaTeX drafted; all technical experiments frozen; **Paper 2** template & figure/table manifest locked.
 
-### Sprint 11 (Feb 1 – Feb 7, 2027) — *Full Manuscript Assembly & Reproducibility Audit*
-- **Goal:** Synthesize all chapters into a cohesive narrative and verify full repository reproducibility.
+### Sprint 11 (Feb 1 – Feb 7, 2027) — *Thesis Assembly + Paper 2 (Results) First Draft*
+- **Goal:** Assemble the complete thesis manuscript and write the full first draft of **Paper 2 (Results Article)**.
 - **Rommel:**
-  - [ ] Write Abstract (ES/EN), Introduction, End-to-End Framework Synthesis, Discussion, Limitations & Future Work, and Conclusions.
-  - [ ] Reproducibility audit: update root `README.md`, pin `requirements.txt`, verify clean execution instructions.
+  - [ ] Write Thesis Abstract (ES/EN), Introduction, End-to-End Synthesis, Discussion/Limitations & Conclusions; update `README.md` & `requirements.txt`.
+  - [ ] **[Paper 2]** Draft Methodology (MB9 Digital Twin + Hybrid PINN/LTCAE + LNN Diagnosis + Counterfactual $\Delta\text{RUL}$) and Discussion/Limitations sections.
 - **Jacobo:**
-  - [ ] Assemble all chapters in `Plantilla.tex`; unify mathematical notation, symbols, acronyms, and glossary across OE-1 to OE-4.
-  - [ ] Standardize all figure/table captions, formatting, and cross-references (`\ref`, `\eqref`, `\cite`).
-- **DoD:** Complete end-to-end `Plantilla.tex` manuscript assembled and compiling.
+  - [ ] Assemble all chapters in `Plantilla.tex`; unify notation, symbols, acronyms, glossary, and cross-references across OE-1 to OE-4.
+  - [ ] **[Paper 2]** Draft Introduction (reusing SLR gap), Experimental Results, and Conclusions; integrate headline vector figures & tables → **Paper 2 Draft v1**.
+- **DoD:** Full `Plantilla.tex` manuscript compiling; **Paper 2 Draft v1** complete.
 
-### Sprint 12 (Feb 8 – Feb 15, 2027) — *Final QA, PDF Freeze & First Draft Delivery*
-- **Goal:** Zero-defect verification of numbers, citations, and formatting; deliver the complete First Draft PDF to Prof. Paniagua.
+### Sprint 12 (Feb 8 – Feb 15, 2027) — *Final QA, PDF Freeze & Three-Deliverable Handoff*
+- **Goal:** Zero-defect verification of numbers, citations, and formatting across both the Thesis First Draft and **Paper 2 (Results Article)**; deliver everything to Prof. Paniagua.
 - **Rommel:**
-  - [ ] Cross-check all reported metrics in text/tables against committed JSON artifacts (`validacion_sim_to_real_metrics.json`, `track_a`, `track_b`, `polish`, `oe3`, `oe4`).
+  - [ ] Cross-check every reported number in Thesis + Paper 2 against committed JSONs (`validacion_sim_to_real_metrics.json`, `track_a`, `track_b`, `polish`, `oe3`, `oe4`).
   - [ ] Tag GitHub release `v1.0-thesis-draft` and prepare a 1-page review guide for Prof. Paniagua.
 - **Jacobo:**
-  - [ ] Finalize `Tesis_DS-AI.bib` (citation style compliance per UAO template) and resolve all LaTeX warnings/overfull boxes.
-  - [ ] Run full proofread & formatting QA on the final compiled PDF.
-- **DoD (Mid-Feb Milestone):** Zero-error First Draft PDF + tagged GitHub release delivered to Prof. Paniagua by **Feb 15, 2027**.
+  - [ ] Finalize `Tesis_DS-AI.bib` and Paper 2 bibliography; resolve all LaTeX warnings/overfull boxes in both PDFs.
+  - [ ] Run final proofread & formatting QA on the Thesis First Draft PDF and Paper 2 Draft PDF.
+- **DoD (Mid-Feb 2027 Milestone):**
+  - [ ] Complete **Thesis First Draft PDF** (Ch. 1–6 + Bibliography + Appendices) delivered by **Feb 15, 2027**.
+  - [ ] **Paper 1 (SLR)** submission-ready draft & **Paper 2 (Results)** complete draft delivered alongside the thesis.
+  - [ ] Repository tagged `v1.0-thesis-draft`.
 
 ---
 
@@ -167,8 +180,8 @@ flowchart LR
 
 | Risk | Likelihood | Impact | Mitigation |
 | :--- | :---: | :---: | :--- |
-| **Holiday slowdown (Sprints 5–6)** | High | Medium | Sprints 5–6 are scoped for validation, LaTeX catch-up, and design—no heavy GPU training until Jan 4. |
-| **LNN/CfC instability under irregular $\Delta t$ (Sprint 7–8)** | Medium | High | Start with closed-form `CfC` (more stable than ODE-unrolled LTC) and verify on a 1-seed smoke test in Sprint 7. |
+| **Scope overload (Thesis + 2 Papers in 8 weeks)** | High | High | Enforce **Single-Source Writing**: SLR *is* Thesis Ch. 2; Paper 2 *distills* Thesis Ch. 3–6 using the exact same JSONs and vector figures—no duplicate experiments. |
+| **Holiday slowdown (Sprints 5–6)** | High | Medium | Sprints 5–6 focus on validation, SLR search, and LaTeX catch-up—no heavy GPU training until Jan 4. |
+| **LNN/CfC instability under irregular $\Delta t$ (Sprints 7–8)** | Medium | High | Start with closed-form `CfC` (more stable than ODE-unrolled LTC) and verify on a 1-seed smoke test in Sprint 7. |
 | **Prescription optimizer latency or constraint violations (Sprint 9)** | Medium | High | Use bounded search over a compact physically safe action space with hard penalty barriers; validate feasibility before full Pareto sweeps. |
-| **February LaTeX bottleneck (Sprints 11–12)** | High | High | Enforced by **Write-as-You-Go**: Ch. 1–5 are drafted by Jan 31, reserving Feb 1–15 strictly for synthesis, polish, and QA. |
 | **Colab compute credit overrun** | Low | Medium | Local `.venv` smoke tests first; track CU spend at each Day-4 Mid-Sprint Check (~800 CU buffer is ample for OE-3 + OE-4). |
